@@ -2,11 +2,10 @@ using Nanoray.PluginManager;
 using Nickel;
 using System.Collections.Generic;
 using System.Reflection;
-using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class CommsHubCard : Card, IRegisterable
+internal sealed class AutopilotCard : Card, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
@@ -19,8 +18,8 @@ internal sealed class CommsHubCard : Card, IRegisterable
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
-			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/CommsHub.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "CommsHub", "name"]).Localize
+			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/Optimize.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "Optimize", "name"]).Localize
 		});
 	}
 
@@ -28,22 +27,25 @@ internal sealed class CommsHubCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.B? 0:1,
-			exhaust = true
+			cost = 1,
+			infinite = true
+
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
-			Upgrade.A => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.comms, partName = "COMMS"},
-				new ADetect(){Amount = 2},
-				new AStatus(){status = Status.shield, statusAmount = 1, targetPlayer = true},
+			Upgrade.B => [
+				new AStatus(){status = Status.tempShield, statusAmount = 3, targetPlayer = true},
+				new AReconfigure(){Amount = 1}
 			],
-			_ => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.comms, partName = "COMMS"},
-				new ADetect(){Amount = 1},
+			Upgrade.A => [
+				new AStatus(){status = Status.shield, statusAmount = 2, targetPlayer = true},
+				new AReconfigure(){Amount = 1}
+			],
+			_=>[
 				new AStatus(){status = Status.shield, statusAmount = 1, targetPlayer = true},
+				new AReconfigure(){Amount = 1}
 			]
 		};
 }

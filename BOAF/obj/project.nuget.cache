@@ -1,13 +1,16 @@
 {
   "version": 2,
-  "dgSpecHash": "kafVIlHiQvw=",
+  "dgSpecHash": "EU7YO5olTcg=",
   "success": true,
   "projectFilePath": "C:\\Users\\chris\\OneDrive\\Desktop\\Cobalt Core Mods\\BOAFGit\\BOAF\\BOAF.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\chris\\.nuget\\packages\\enumbynamesourcegenerator\\1.1.2\\enumbynamesourcegenerator.1.1.2.nupkg.sha512",
     "C:\\Users\\chris\\.nuget\\packages\\fayti1703.assemblytasks\\1.1.0\\fayti1703.assemblytasks.1.1.0.nupkg.sha512",
     "C:\\Users\\chris\\.nuget\\packages\\nanoray.extractsinglefileapplicationresourcetask\\1.0.0\\nanoray.extractsinglefileapplicationresourcetask.1.0.0.nupkg.sha512",
-    "C:\\Users\\chris\\.nuget\\packages\\nickel.modbuildconfig\\2.0.1\\nickel.modbuildconfig.2.0.1.nupkg.sha512"
+    "C:\\Users\\chris\\.nuget\\packages\\nickel.modbuildconfig\\2.0.1\\nickel.modbuildconfig.2.0.1.nupkg.sha512",
+    "C:\\Users\\chris\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\chris\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\chris\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512"
   ],
   "logs": []
 }

@@ -6,12 +6,11 @@ using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class CommandCenterCard : Card, IRegisterable
+internal sealed class NextGearCard : Card, IRegisterable
 {
 
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-
 		helper.Content.Cards.RegisterCard(MethodBase.GetCurrentMethod()!.DeclaringType!.Name, new()
 		{
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
@@ -21,8 +20,8 @@ internal sealed class CommandCenterCard : Card, IRegisterable
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
-			Art = StableSpr.cards_colorless,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "CommandCenter", "name"]).Localize
+			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/EscapePlan.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "EscapePlan", "name"]).Localize
 		});
 	}
 
@@ -30,24 +29,25 @@ internal sealed class CommandCenterCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 1,
+			cost = upgrade == Upgrade.B? 3:2,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
-			Upgrade.B => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.cockpit, partName = "COCKPIT"},
-				new ADetect(){Amount = 1},
-				new AReconfigure(){Amount = 1}
-			],
 			Upgrade.A => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.cockpit, partName = "COCKPIT"},
+				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
+				new ADetect(){Amount = 3}
+			],
+			Upgrade.B => [
+				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
+				new AReconfigure(){Amount = 1},
+				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
 				new ADetect(){Amount = 2}
 			],
-			_ => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.cockpit, partName = "COCKPIT"},
-				new ADetect(){Amount = 1}
+			_=> [
+				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
+				new ADetect(){Amount = 2}
 			]
 		};
 }

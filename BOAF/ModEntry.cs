@@ -223,6 +223,16 @@ public sealed class ModEntry : SimpleMod
 		typeof(DoubleShieldCard),
 		typeof(PunishmentCard),
 		typeof(GeneratorCard),
+		
+		typeof(ClickHeelsCard),
+		typeof(DashCard),
+		typeof(DelayedGratificationCard),
+		typeof(EngageCard),
+		typeof(IncreaseThrustersCard),
+		typeof(InvertControlsCard),
+		typeof(JoystickDriftCard),
+		typeof(RevEnginesCard),
+		typeof(ShimmeyCard),
 	];
 
 	internal static IReadOnlyList<Type> UncommonCardTypes { get; } = [
@@ -257,6 +267,14 @@ public sealed class ModEntry : SimpleMod
 		typeof(BubbleSiphonCard),
 		typeof(DemonicConverterCard), 
 		typeof(IncreasedPowerCard),
+		
+		typeof(AlleviateCard),
+		typeof(AutopilotCard),
+		typeof(DoubleDownCard),
+		typeof(DumpFuelCard),
+		typeof(NextGearCard),
+		typeof(SustainCard), 
+		typeof(ThrottleEnginesCard),
 	];
 
 	internal static IReadOnlyList<Type> RareCardTypes { get; } = [
@@ -283,6 +301,12 @@ public sealed class ModEntry : SimpleMod
 		typeof(LastStandCard),
 		typeof(PhysicalTraumaCard),
 		typeof(StoneWallCard),
+		
+		typeof(HotshotCard),
+		typeof(LoadCannonsCard),
+		typeof(ParkItCard),
+		typeof(SpeedIsKeyCard),
+		typeof(ChargeUpCard),
 	];
 
 	internal static IReadOnlyList<Type> SpecialCardTypes { get; } = [
@@ -1546,13 +1570,19 @@ public sealed class ModEntry : SimpleMod
 			Starters = new()
 			{
 				cards = [
-					
+				new DashCard(),
+				new EngageCard()
 				]
 			},
 			SoloStarters = new StarterDeck()
 			{
 				cards = [
-					
+					new JoystickDriftCard(),
+					new ClickHeelsCard(),
+					new DashCard(),
+					new IncreaseThrustersCard(),
+					new CannonColorless(),
+					new BasicShieldColorless()
 					],
 			},
 			ExeCardType = typeof(EvaExeCard)
@@ -1614,6 +1644,9 @@ public sealed class ModEntry : SimpleMod
 				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Eva/Character/Sob/{i}.png")).Sprite)
 				.ToList()
 		});
+		
+		EvaFullBody = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/FullBody.png"));
+
 		#endregion 
 		
 		#region Ships
@@ -1937,6 +1970,17 @@ public sealed class ModEntry : SimpleMod
 						[
 							new LifeAndDeathCard(),
 							new PunishmentCard()
+						]
+					}
+				);
+				api.RegisterAltStarters(
+					deck: EvaDeck.Deck,
+					starterDeck: new StarterDeck
+					{
+						cards =
+						[
+							new ShimmeyCard(),
+							new RevEnginesCard()
 						]
 					}
 				);

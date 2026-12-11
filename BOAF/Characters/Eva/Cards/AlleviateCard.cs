@@ -1,12 +1,15 @@
 using Nanoray.PluginManager;
+
+
 using Nickel;
 using System.Collections.Generic;
 using System.Reflection;
+using daisyowl.text;
 using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class AmplifierCard : Card, IRegisterable
+internal sealed class AlleviateCard : Card, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
@@ -19,8 +22,8 @@ internal sealed class AmplifierCard : Card, IRegisterable
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
-			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/Amplifier.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "Amplifier", "name"]).Localize
+			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/SignalRelay.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "SignalRelay", "name"]).Localize
 		});
 	}
 
@@ -28,20 +31,24 @@ internal sealed class AmplifierCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 2,
-			buoyant = upgrade == Upgrade.B
+			cost = 1,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.A => [
-				new AStatus(){status = Status.tempShield, statusAmount = 2, targetPlayer = true},
-				new AStatus(){status = ModEntry.Instance.SignalBoosterStatus.Status, targetPlayer = true, statusAmount = 2}
+				new ADetect(){Amount = 2},
+				new AStatus() {targetPlayer = true, status = ModEntry.Instance.SignalBoosterStatus.Status, statusAmount = 1}
+			],
+			Upgrade.B => [
+				new AStatus() {targetPlayer = true, status = ModEntry.Instance.SignalBoosterStatus.Status, statusAmount = 2},
+				new ADetect(){Amount = 1},
 			],
 			_ => [
-				new AStatus(){status = Status.tempShield, statusAmount = 2, targetPlayer = true},
-				new AStatus(){status = ModEntry.Instance.SignalBoosterStatus.Status, targetPlayer = true, statusAmount = 1}
+				new ADetect(){Amount = 1},
+				new AStatus() {targetPlayer = true, status = ModEntry.Instance.SignalBoosterStatus.Status, statusAmount = 1}
 			]
 		};
 }
+

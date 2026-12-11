@@ -7,12 +7,13 @@ using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class FactoryResetCard : Card, IRegisterable
+internal sealed class DoubleDownCard : Card, IRegisterable
 {
+
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		ModEntry.Instance.KokoroApi.CardRendering.RegisterHook(new Hook());
-		
+		//ModEntry.Instance.KokoroApi.CardRendering.RegisterHook(new Hook());
+
 		helper.Content.Cards.RegisterCard(MethodBase.GetCurrentMethod()!.DeclaringType!.Name, new()
 		{
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
@@ -22,8 +23,8 @@ internal sealed class FactoryResetCard : Card, IRegisterable
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
-			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/FactoryReset.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "FactoryReset", "name"]).Localize
+			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/HeavyArmoring.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "HeavyArmoring", "name"]).Localize
 		});
 	}
 
@@ -32,24 +33,22 @@ internal sealed class FactoryResetCard : Card, IRegisterable
 		{
 			artTint = "FFFFFF",
 			cost = 1,
+			exhaust = upgrade != Upgrade.A,
 			description =
 				ModEntry.Instance.Localizations.Localize([
-					"Jay", "card", "FactoryReset", "description", upgrade.ToString()
+					"Jay", "card", "HeavyArmoring", "description", upgrade.ToString()
 				]),
-			retain = true,
-			recycle = upgrade == Upgrade.B
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
-		=> upgrade switch
+		=>upgrade switch
 		{
-			Upgrade.A => [
-				new AFactoryResetManager.AFactoryReset(),
-				new ADetect(){Amount = 3}
+			Upgrade.B => [
+				new APartModManager.APartModification {part = s.ship.parts[0]},
+				new APartModManager.APartModification {part = s.ship.parts[^1]}
 			],
 			_ => [
-				new AFactoryResetManager.AFactoryReset(),
-				new ADetect(){Amount = 2}
+				new APartModManager.APartModification {part = s.ship.parts[0]}
 			]
 		};
 	
@@ -57,9 +56,14 @@ internal sealed class FactoryResetCard : Card, IRegisterable
 	{
 		public Font? ReplaceTextCardFont(IKokoroApi.IV2.ICardRenderingApi.IHook.IReplaceTextCardFontArgs args)
 		{
-			if (args.Card is not FactoryResetCard)
-				return null;
-			return ModEntry.Instance.KokoroApi.Assets.PinchCompactFont;
+			if (args.Card is HeavyArmoringCard card)
+			{
+				if (card.upgrade == Upgrade.B)
+				{
+					return ModEntry.Instance.KokoroApi.Assets.PinchCompactFont;
+				}
+			}
+			return null;
 		}
 	}
 }

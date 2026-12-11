@@ -7,7 +7,7 @@ using System;
 
 namespace Flipbop.BOAF;
 
-internal sealed class SelectiveSensorsCard : Card, IRegisterable
+internal sealed class ChargeUpCard : Card, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{

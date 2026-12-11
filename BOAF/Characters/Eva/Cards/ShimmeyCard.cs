@@ -2,12 +2,11 @@ using Nanoray.PluginManager;
 using Nickel;
 using System.Collections.Generic;
 using System.Reflection;
-using daisyowl.text;
 using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class SensoryShotCard : Card, IRegisterable
+internal sealed class ShimmeyCard : Card, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
@@ -20,8 +19,8 @@ internal sealed class SensoryShotCard : Card, IRegisterable
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
-			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/SensoryShot.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "SensoryShot", "name"]).Localize
+			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/CommsHub.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "CommsHub", "name"]).Localize
 		});
 	}
 
@@ -29,23 +28,22 @@ internal sealed class SensoryShotCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 2,
+			cost = upgrade == Upgrade.B? 0:1,
+			exhaust = true
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
-			Upgrade.B => [
-				new ADetect{Amount = 1},
-				new AAttack{damage = GetDmg(s, 2), piercing = true}
-			],
 			Upgrade.A => [
-				new ADetect{Amount = 1},
-				new AAttack{damage = GetDmg(s, 3)}
+				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.comms, partName = "COMMS"},
+				new ADetect(){Amount = 2},
+				new AStatus(){status = Status.shield, statusAmount = 1, targetPlayer = true},
 			],
 			_ => [
-				new ADetect{Amount = 1},
-				new AAttack{damage = GetDmg(s, 2)}
-			],
+				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.comms, partName = "COMMS"},
+				new ADetect(){Amount = 1},
+				new AStatus(){status = Status.shield, statusAmount = 1, targetPlayer = true},
+			]
 		};
 }

@@ -7,7 +7,7 @@ using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class CannonConstructorCard : Card, IRegisterable
+internal sealed class SpeedIsKeyCard : Card, IRegisterable
 {
 
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)

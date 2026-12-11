@@ -2,13 +2,13 @@ using Nanoray.PluginManager;
 using Nickel;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Linq;
 using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class EscapePlanCard : Card, IRegisterable
+internal sealed class DumpFuelCard : Card, IRegisterable
 {
-
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		helper.Content.Cards.RegisterCard(MethodBase.GetCurrentMethod()!.DeclaringType!.Name, new()
@@ -20,8 +20,8 @@ internal sealed class EscapePlanCard : Card, IRegisterable
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
-			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/EscapePlan.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "EscapePlan", "name"]).Localize
+			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/ShootingGallery.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay", "card", "ShootingGallery", "name"]).Localize
 		});
 	}
 
@@ -29,25 +29,33 @@ internal sealed class EscapePlanCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.B? 3:2,
+			cost = 1,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.A => [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
-				new ADetect(){Amount = 3}
-			],
-			Upgrade.B => [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
+				new AAttack(){damage = GetDmg(s, 1)},
 				new AReconfigure(){Amount = 1},
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
-				new ADetect(){Amount = 2}
+				new AAttack(){damage = GetDmg(s, 2)}
 			],
-			_=> [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
-				new ADetect(){Amount = 2}
+			Upgrade.B =>
+			[
+				new AAttack(){damage = GetDmg(s, 1)},
+				new AReconfigure(){Amount = 1},
+				new AAttack(){damage = GetDmg(s, 1)},
+				new AReconfigure(){Amount = 1},
+				new AAttack(){damage = GetDmg(s, 1)}
+			],
+			_ =>
+			[
+				new AAttack(){damage = GetDmg(s, 1)},
+				new AReconfigure(){Amount = 1},
+				new AAttack(){damage = GetDmg(s, 1)}
+
 			]
+
 		};
+
 }
