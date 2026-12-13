@@ -884,116 +884,37 @@
             "name": "Eva",
             "description": [
                 "<c=8A3388>Eva</c>",
-                "Your necromancer.",
-                "Capable of <c=keyword>temporarily upgrading and downgrading</c> cards in your hand and benefiting from them."
+                "Your pilot in training.",
+                "Her cards have a lot of <c=keyword>random movement</c>, but she also is able to force random movement to go where she wants."
             ]
         },
-        "action": {
-            "UpgradesInHand": {
-                "description": "<c=action>X</c> = The number of upgraded cards in your hand."
-            },
-            "UpgradesInDiscard": {
-                "description": "<c=action>X</c> = The number of upgraded cards in your Discard pile."
-            },
-            "UpgradesInExhaust": {
-                "description": "<c=action>X</c> = The number of upgraded cards in your Exhaust pile."
-            },
-            "UpgradesInDraw": {
-                "description": "<c=action>X</c> = The number of upgraded cards in your Draw pile."
-            },
-            "ImproveA": {
-                "name": "   Improve A",
-                "description": "<c=action>Upgrade</c> the rightmost eligible card in hand to its A upgrade. The upgrade lasts until the card is played, or until combat ends."
-            },
-            "ImproveB": {
-                "name": "   Improve B",
-                "description": "<c=action>Upgrade</c> the rightmost eligible card in hand to its B upgrade. The upgrade lasts until the card is played, or until combat ends."
-            },
-            "Impair": {
-                "name": "Impair",
-                "description": "<c=action>Downgrade</c> the rightmost eligible card in hand to its non-upgraded version. The downgrade lasts until the card is played, or until combat ends."
-            },
-            "ImproveAHand": {
-                "name": "      Improve Hand A",
-                "description": "<c=action>Upgrade</c> every eligible card in hand to its A upgrade. The upgrade lasts until the card is played, or until combat ends."
-            },
-            "ImproveBHand": {
-                "name": "      Improve Hand B",
-                "description": "<c=action>Upgrade</c> every eligible card in hand to its B upgrade. The upgrade lasts until the card is played, or until combat ends."
-            },
-            "ImpairHand": {
-                "name": "    Impair Hand",
-                "description": "<c=action>Downgrade</c> every eligible card in hand to its non-upgraded version. The downgrade lasts until the card is played, or until combat ends."
-            },
-            "DiscountHand": {
-                "name": "    Discount Hand",
-                "description": "<c=cardtrait>Discount</c> every card in your hand."
-            },
-            "SelfImproveA": {
-                "name": "Self Improve A",
-                "description": "<c=action>Upgrade</c> this card to its A upgrade. The upgrade lasts until this card is played, or until combat ends."
-            },
-            "SelfImproveB": {
-                "name": "Self Improve B",
-                "description": "<c=action>Upgrade</c> this card to its B upgrade. The upgrade lasts until this card is played, or until combat ends."
-            },
-            "SelfImpair": {
-                "name": "Self Impair",
-                "description": "<c=action>Downgrade</c> this card to its non-upgraded version. The downgrade lasts until this card is played, or until combat ends."
-            },
-            "ImpairCost": {
-                "name": "Impair",
-                "description": "<c=action>Downgrade</c> the rightmost eligible card in hand to its non-upgraded version to pay for the corresponding action. The downgrade lasts until the card is played, or until combat ends."
-            }
-        },
         "cardTrait": {
-            "ImprovedA": {
-                "name": "Improved A",
-                "description": "The next time this card is played it acts as an <c=boldPink>upgraded</c> version of itself. Lost on play (if it does not <c=boldPurple>Exhaust</c>) and the end of the fight."
-            },
-            "ImprovedB": {
-                "name": "Improved B",
-                "description": "The next time this card is played it acts as an <c=boldPink>upgraded</c> version of itself. Lost on play (if it does not <c=boldPurple>Exhaust</c>) and the end of the fight."
-            },
-            "Impaired": {
-                "name": "Impaired",
-                "description": "The next time this card is played it acts as a <c=boldPink>non-upgraded</c> version of itself. Lost on play and the end of the fight."
+            "Momentum": {
+                "name": "Momentum",
+                "description": "All status effects this card gives are increased by <c=keyword>1</c> for every movement you made this turn."
             }
         },
-
+        "status": {
+            "Hover": {
+                "name": "Hover",
+                "description": "While <c=status>HOVER</c> is positive, all random movement will go <c=keyword>right</c>. While it is negative, it will go <c=keyword>left</c>. <c=status>HOVER</c> will move 1 closer to 0 everytime it is used."
+            },
+            "Afterburner": {
+                "name": "Afterburner",
+                "description": "At any time during your turn, you can spend 1 <c=status>AFTERBURNER</c> to move 1 in a <c=keyword>random direction</c>."
+            },
+            "Hotshot": {
+                "name": "Hotshot",
+                "description": "This ship gains <c=keyword>{0}</c> <c=status>AFTERBURNER</c> at the start of it's turn."
+            },
+            "TempAfterburner": {
+                "name": "Temp Afterburner",
+                "description": "At any time during your turn, you can spend 1 <c=status>TEMP AFTERBURNER</c> to move 1 in a <c=keyword>random direction</c>. <C=downside>Lose all TEMP AFTERBURNER when your turn ends.</c>"
+            }
+        },
+        
         "artifact": {
-            "EnhancedTools": {
-                "name": "ENHANCED TOOLS",
-                "description": "The first time you play an <c=cardtrait>improved</c> card each fight, <c=action>improve</c> another card with the same upgrade."
-            },
-            "ReusableMaterials": {
-                "name": "REUSABLE MATERIALS",
-                "description": "After playing a card with <c=cardtrait>improved</c>, gain 1 <c=status>SHIELD</c>."
-            },
-            "Kickstart": {
-                "name": "KICKSTART",
-                "description": "At the start of each fight <c=action>Improve A</c> the first 2 eligible cards you draw."
-            },
-            "MagnifiedLasers": {
-                "name": "MAGNIFIED LASERS",
-                "description": "If your rightmost card is an <c=keyword>upgraded</c> card it has +1 to all <c=keyword>attacks</c> on it."
-            },
-            "UpgradedTerminal": {
-                "name": "UPGRADED TERMINAL",
-                "description": "If you have 3 <c=keyword>upgraded</c> cards in hand when you draw a card, <c=keyword>draw</c> an extra card, once per turn."
-            },
-            "Retainer": {
-                "name": "RETAINER",
-                "description": "Cards no longer lose <c=cardtrait>Improved</c> when played."
-            },
-            "ExpensiveEquipment": {
-                "name": "EXPENSIVE EQUIPMENT",
-                "description": "Non-upgraded cards that cost 3 or more energy start each fight with <c=cardtrait>Improved A</c>. Upgraded cards that cost 3 or more energy start each fight with <c=cardtrait>discount</c>."
-            },
-            "PowerEcho": {
-                "name": "POWER ECHO",
-                "description": "The first time you play an upgraded card each turn, create an <c=cardtrait>Impaired</c>, <c=cardtrait>single use</c>, <c=cardtrait>temporary</c> <c=keyword>copy</c> of it in your hand."
-            },
+            
             "Duo": {
                 "CleoBooks": {
                     "name": "SUMMONING STAFF",
@@ -1035,111 +956,92 @@
 
 
         "card": {
-            "QuickBoost": {
-                "name": "Quick Boost"
+            "Dash": {
+                "name": "Dash"
             },
-            "TurtleShot": {
-                "name": "Turtle Shot"
+            "Engage": {
+                "name": "Engage"
             },
-            "Choices": {
-                "name": "Choices"
+            "RevEngines": {
+                "name": "Rev Engines"
             },
-            "MemoryRecovery": {
-                "name": "Memory Recovery",
+            "DelayedGratification": {
+                "name": "Delayed Gratification"
+            },
+            "ClickHeels": {
+                "name": "Click Heels"
+            },
+            "Shimmy": {
+                "name": "Shimmy"
+            },
+            "InvertControls": {
+                "name": "Invert Controls"
+            },
+            "JoystickDrift": {
+                "name": "Joystick Drift"
+            },
+            "IncreaseThrusters": {
+                "name": "Increase Thrusters"
+            },
+            "DoubleDown": {
+                "name": "Double Down",
                 "description": {
-                    "None": "Draw an <c=keyword>Upgraded</c> card from your Draw pile.",
-                    "A": "Draw an <c=keyword>Upgraded</c> card from your Draw pile.",
-                    "B": "Draw three <c=keyword>Upgraded</c> cards from your Draw pile."
+                    "None": "<c=keyword>Double</c> your current amount of <c=status>HOVER</c>.",
+                    "A": "<c=keyword>Double</c> your current amount of <c=status>HOVER</c>.",
+                    "B": "<c=keyword>Triple</c> your current amount of <c=status>HOVER</c>."
                 }
             },
-            "ShuffleUpgrade": {
-                "name": "Shuffle Upgrade"
-            },
-            "ResourceSwap": {
-                "name": "Resource Swap"
-            },
-            "ReroutePower": {
-                "name": "Reroute Power"
-            },
-            "Rewrite": {
-                "name": "Rewrite"
-            },
-            "SlipShot": {
-                "name": "Slip Shot"
-            },
-            "PowerSurge": {
-                "name": "Power Surge"
-            },
-            "ImprovedCannon": {
-                "name": "Improved Cannon"
-            },
-            "DoItYourself": {
-                "name": "Do It Yourself",
+            "Autopilot": {
+                "name": "Autopilot",
                 "description": {
-                    "None": "Add a <c=card>Small Repairs</c> to your <c=keyword>draw pile</c>. Gain 2 <c=status>shield</c>.",
-                    "A": "Add a <c=card>Small Repairs A</c> to your <c=keyword>draw pile</c>. Gain 2 <c=status>shield</c>.",
-                    "B": "Add 2 <c=card>Small Repairs</c> to your <c=keyword>draw pile</c>. Gain 2 <c=status>shield</c>."
+                    "None": "When you draw this card, set your <c=status>HOVER</c> to <c=keyword>1</c>.",
+                    "A": "When you draw this card, set your <c=status>HOVER</c> to <c=keyword>2</c>.",
+                    "B": "When you draw this card, set your <c=status>HOVER</c> to <c=keyword>1</c>."
                 }
             },
-            "RepairedGlasses": {
-                "name": "Repaired Glasses"
+            "NextGear": {
+                "name": "Next Gear"
             },
-            "ScalpedParts": {
-                "name": "Scalped Parts"
+            "ThrottleEngines": {
+                "name": "Throttle Engines"
             },
-            "MaximumEffort": {
-                "name": "Maximum Effort"
+            "Alleviate": {
+                "name": "Alleviate"
             },
-            "NecessarySacrifice": {
-                "name": "Necessary Sacrifice"
+            "Sustain": {
+                "name": "Sustain"
             },
-            "SeekerBarrage": {
-                "name": "Seeker Barrage",
+            "DumpFuel": {
+                "name": "Dump Fuel"
+            },
+            "SpeedIsKey": {
+                "name": "Speed Is Key"
+            },
+            "LoadCannons": {
+                "name": "Load Cannons"
+            },
+            "Hotshot": {
+                "name": "Hotshot"
+            },
+            "ParkIt": {
+                "name": "Park It!",
                 "description": {
-                    "None": "Move right 1 and fire a Seeker for each <c=cardtrait>Upgraded</c> card in <c=keyword>hand</c>.",
-                    "A": "Move right 1 and fire a Seeker for each <c=cardtrait>Upgraded</c> card in your <c=keyword>Discard pile</c>.",
-                    "B": "Move right 1 and fire a Seeker for each <c=cardtrait>Upgraded</c> card in your <c=keyword>Exhaust pile</c>."
+                    "None": "Add an <c=card>Anchor A</c> with <c=purple>Exhaust</c> to your hand.",
+                    "A": "Add an <c=card>Anchor A</c> with <c=purple>Exhaust</c> to your hand.",
+                    "B": "<c=action>Random Move 3</c>. Add an <c=card>Anchor A</c> with <c=purple>Exhaust</c> to your hand."
                 }
             },
-            "PermaFix": {
-                "name": "Perma-Fix",
-                "description": {
-                    "None": "<c=keyword>Upgrade</c> the rightmost eligible card in your hand to its <c=keyword>A upgrade</c>.",
-                    "A": "<c=keyword>Upgrade</c> the rightmost eligible card in your hand to its <c=keyword>A upgrade</c>.",
-                    "B": "<c=keyword>Upgrade</c> the 2 rightmost eligible cards in your hand to their <c=keyword>B upgrades</c>."
-                }
-            },
-            "CleanSlate": {
-                "name": "Clean Slate",
-                "description": {
-                    "None": "<c=keyword>Exhaust</c> all non-upgraded cards in hand, then <c=cardtrait>Discount</c> your hand.",
-                    "A": "<c=keyword>Exhaust</c> all non-upgraded cards in hand, then <c=cardtrait>Discount</c> your hand.",
-                    "B": "<c=keyword>Exhaust</c> all non-upgraded cards in hand, then <c=cardtrait>Discount</c> your hand."
-                }
-            },
-            "ApologizeNextLoop": {
-                "name": "Apologize Next Loop",
-                "description": {
-                    "None": "Attack for 1 dmg for each <c=cardtrait>Upgraded</c> card in hand. +1 dmg after each attack.",
-                    "A": "Attack for 1 dmg for each <c=cardtrait>Upgraded</c> card in hand. +2 dmg after each attack",
-                    "B": "Pierce attack for 1 dmg for each <c=cardtrait>Upgraded</c> card in hand. +1 dmg after each attack"
-                }
-            },
-
-            "FlexibleDefense": {
-                "name": "Flexible Defense"
-            },
-            "SmallRepairs": {
-                "name": "Small Repairs"
+            "ChargeUp": {
+                "name": "Charge Up"
             },
 
 
-            "CullExe": {
-                "name": "Cull.EXE",
+            "EvaExe": {
+                "name": "Eva.EXE",
                 "description": {
-                    "None": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Cull</c> cards to your hand.",
-                    "A": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Cull</c> cards to your hand.",
-                    "B": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Cull</c> cards to your hand."
+                    "None": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Eva</c> cards to your hand.",
+                    "A": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Eva</c> cards to your hand.",
+                    "B": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Eva</c> cards to your hand."
                 }
             }
         }

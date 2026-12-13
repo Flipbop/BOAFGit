@@ -140,6 +140,14 @@ public sealed class ModEntry : SimpleMod
 	internal IDeckEntry EvaDeck { get; }
 	internal IPlayableCharacterEntryV2 EvaCharacter { get; }
 	internal ISpriteEntry EvaFullBody { get; set; }
+	internal IStatusEntry HoverStatus { get; }
+	internal IStatusEntry AfterburnerStatus { get; }
+	internal IStatusEntry HotshotStatus { get; }
+	internal IStatusEntry TempAfterburnerStatus { get; }
+	internal ISpriteEntry hoverSprite { get; }
+	internal ISpriteEntry afterburnerSprite { get; }
+	internal ISpriteEntry hotshotSprite { get; }
+	internal ISpriteEntry tempAfterburnerSprite { get; }
 	#endregion
 	
 	#region Ships
@@ -527,9 +535,12 @@ public sealed class ModEntry : SimpleMod
 		CoreDependentIcon = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Centi/Icons/CoreDependentIcon.png"));
 		nanomachinesSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Centi/Status/Nanomachines.png"));
 		bubbleSiphonSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Centi/Status/BubbleSiphon.png"));
-
 		
-		//Insert Eva Here
+		hoverSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/Hover.png"));
+		afterburnerSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/Afterburner.png"));
+		hotshotSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/Hotshot.png"));
+		tempAfterburnerSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/TempAfterburner.png"));
+
 		
 		thanatosWingSprite = helper.Content.Ships.RegisterPart("ThanatosWing", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Thanatos/thanatos_wing.png")).Sprite }).UniqueName;
 		thanatosCannonSprite = helper.Content.Ships.RegisterPart("ThanatosCannon", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Thanatos/thanatos_cannon.png")).Sprite, 
@@ -1644,6 +1655,58 @@ public sealed class ModEntry : SimpleMod
 				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Eva/Character/Sob/{i}.png")).Sprite)
 				.ToList()
 		});
+		
+		
+		
+		HoverStatus = ModEntry.Instance.Helper.Content.Statuses.RegisterStatus("Hover", new()
+		{
+			Definition = new()
+			{
+				icon = hoverSprite.Sprite,
+				color = new("670099"),
+				isGood = true,
+			},
+			Name = AnyLocalizations.Bind(["Eva", "status", "Hover", "name"]).Localize,
+			Description = AnyLocalizations.Bind(["Eva", "status", "Hover", "description"])
+				.Localize
+		});
+		AfterburnerStatus = ModEntry.Instance.Helper.Content.Statuses.RegisterStatus("Afterburner", new()
+		{
+			Definition = new()
+			{
+				icon = afterburnerSprite.Sprite,
+				color = new("008c81"),
+				isGood = false,
+			},
+			Name = AnyLocalizations.Bind(["Eva", "status", "Afterburner", "name"]).Localize,
+			Description = AnyLocalizations.Bind(["Eva", "status", "Afterburner", "description"])
+				.Localize
+		});
+		HotshotStatus = ModEntry.Instance.Helper.Content.Statuses.RegisterStatus("Hotshot", new()
+		{
+			Definition = new()
+			{
+				icon = hotshotSprite.Sprite,
+				color = new("670099"),
+				isGood = true,
+			},
+			Name = AnyLocalizations.Bind(["Eva", "status", "Hotshot", "name"]).Localize,
+			Description = AnyLocalizations.Bind(["Eva", "status", "Hotshot", "description"])
+				.Localize
+		});
+		TempAfterburnerStatus = ModEntry.Instance.Helper.Content.Statuses.RegisterStatus("TempAfterburner", new()
+		{
+			Definition = new()
+			{
+				icon = tempAfterburnerSprite.Sprite,
+				color = new("008c81"),
+				isGood = false,
+			},
+			Name = AnyLocalizations.Bind(["Eva", "status", "TempAfterburner", "name"]).Localize,
+			Description = AnyLocalizations.Bind(["Eva", "status", "TempAfterburner", "description"])
+				.Localize
+		});
+		
 		
 		EvaFullBody = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/FullBody.png"));
 
