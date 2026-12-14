@@ -1719,8 +1719,8 @@ public sealed class ModEntry : SimpleMod
             {
                 ship = new Ship()
                 {
-                    hull = 7,
-                    hullMax = 7,
+                    hull = 9,
+                    hullMax = 9,
                     shieldMaxBase = 3,
                     parts =
                     {
@@ -1787,8 +1787,8 @@ public sealed class ModEntry : SimpleMod
             {
                 ship = new Ship()
                 {
-                    hull = 8,
-                    hullMax = 8,
+                    hull = 10,
+                    hullMax = 10,
                     shieldMaxBase = 8,
                     parts =
                     {
@@ -1853,8 +1853,8 @@ public sealed class ModEntry : SimpleMod
             {
                 ship = new Ship()
                 {
-                    hull = 6,
-                    hullMax = 6,
+                    hull = 8,
+                    hullMax = 8,
                     shieldMaxBase = 6,
                     parts =
                     {
@@ -1914,8 +1914,8 @@ public sealed class ModEntry : SimpleMod
             {
                 ship = new Ship()
                 {
-                    hull = 6,
-                    hullMax = 6,
+                    hull = 8,
+                    hullMax = 8,
                     shieldMaxBase = 4,
                     parts =
                     {

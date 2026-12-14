@@ -6,7 +6,24 @@ using Nickel;
 
 namespace Flipbop.BOAF;
 
-internal class Core : Asteroid {}
+internal class Core : Asteroid
+{
+	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
+	{
+		List<CardAction> actions = new List<CardAction>();
+		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
+		{
+			actions =
+			[
+				new ASpawn()
+				{
+					thing = new Asteroid()
+				}
+			];
+		}
+		return actions;
+	}
+}
 
 internal class DemonCore : Core, IRegisterable
 {
@@ -45,22 +62,6 @@ internal class DemonCore : Core, IRegisterable
 			actions.Add(new AAttack() {fromDroneX = x, damage = 1, targetPlayer = targetPlayer});
 		}
 		
-		return actions;
-	}
-
-	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
-	{
-		List<CardAction> actions = new List<CardAction>();
-		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
-		{
-			actions =
-			[
-				new ASpawn()
-				{
-					thing = new Asteroid()
-				}
-			];
-		}
 		return actions;
 	}
 }
@@ -105,22 +106,6 @@ internal class AquaCore : Core, IRegisterable
 		
 		return actions;
 	}
-	
-	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
-	{
-		List<CardAction> actions = new List<CardAction>();
-		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
-		{
-			actions =
-			[
-				new ASpawn()
-				{
-					thing = new Asteroid()
-				}
-			];
-		}
-		return actions;
-	}
 }
 
 internal class StoneCore : Core, IRegisterable
@@ -160,22 +145,6 @@ internal class StoneCore : Core, IRegisterable
 			actions.Add(new AAttack {fromDroneX = x, isBeam = true, targetPlayer = !targetPlayer, status = Status.shield, statusAmount = 1 });
 		}
 		
-		return actions;
-	}
-	
-	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
-	{
-		List<CardAction> actions = new List<CardAction>();
-		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
-		{
-			actions =
-			[
-				new ASpawn()
-				{
-					thing = new Asteroid()
-				}
-			];
-		}
 		return actions;
 	}
 }
@@ -223,22 +192,6 @@ internal sealed class LavaCore : Core, IRegisterable
 		
 		return actions;
 	}
-	
-	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
-	{
-		List<CardAction> actions = new List<CardAction>();
-		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
-		{
-			actions =
-			[
-				new ASpawn()
-				{
-					thing = new Asteroid()
-				}
-			];
-		}
-		return actions;
-	}
 }
 
 internal sealed class BrimstoneCore : Core, IRegisterable
@@ -284,22 +237,6 @@ internal sealed class BrimstoneCore : Core, IRegisterable
 		
 		return actions;
 	}
-	
-	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
-	{
-		List<CardAction> actions = new List<CardAction>();
-		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
-		{
-			actions =
-			[
-				new ASpawn()
-				{
-					thing = new Asteroid()
-				}
-			];
-		}
-		return actions;
-	}
 }
 
 internal sealed class MossCore : Core, IRegisterable
@@ -341,22 +278,6 @@ internal sealed class MossCore : Core, IRegisterable
 		if (s.EnumerateAllArtifacts().Any((a) => a is AquaHeartArtifact))
 		{
 			actions.Add(new AAttack {fromDroneX = x, isBeam = true, targetPlayer = !targetPlayer, status = Status.tempShield, statusAmount = 2 });
-		}
-		return actions;
-	}
-	
-	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
-	{
-		List<CardAction> actions = new List<CardAction>();
-		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
-		{
-			actions =
-			[
-				new ASpawn()
-				{
-					thing = new Asteroid()
-				}
-			];
 		}
 		return actions;
 	}
@@ -409,19 +330,4 @@ internal sealed class InfinityCore : Core, IRegisterable
 		return actions;
 	}
 	
-	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
-	{
-		List<CardAction> actions = new List<CardAction>();
-		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
-		{
-			actions =
-			[
-				new ASpawn()
-				{
-					thing = new Asteroid()
-				}
-			];
-		}
-		return actions;
-	}
 }

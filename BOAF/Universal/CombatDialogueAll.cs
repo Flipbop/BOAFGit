@@ -3674,7 +3674,7 @@ internal class CombatDialogueAll
                     oncePerRunTags = ["NoOverlapBetweenShips"],
                     dialogue =
                     [
-                        new(AmCenti, "neutral", "Good, now I deploy cores in saftey.")
+                        new(AmCenti, "neutral", "Good, now I deploy cores in safety.")
                     ]
                 }
             },
