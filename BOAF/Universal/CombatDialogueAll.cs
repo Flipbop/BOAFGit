@@ -1418,7 +1418,7 @@ internal class CombatDialogueAll
                     lastTurnPlayerStatuses = [MissingCull],
                     dialogue =
                     [
-                        new(AmJay, "nervous", "Doesn't he come back?")
+                        new(AmJay, "nervous", "Doesn't Cull come back from stuff like this?")
                     ]
                 }
             },
@@ -3610,7 +3610,7 @@ internal class CombatDialogueAll
                     lastTurnPlayerStatuses = [MissingCull],
                     dialogue =
                     [
-                        new(AmCenti, "squint", "Is he able to do that normally?")
+                        new(AmCenti, "squint", "Is Cull able to do that normally?")
                     ]
                 }
                 

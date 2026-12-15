@@ -115,6 +115,8 @@ internal class StoryDialogueLuna
                     new (AmLuna,"Is that where they get all their power from?"),
                     new (AmCenti, "I guess so. Do you think you could use them?", true),
                     new (AmLuna, "I can't use it, the Stardust is too densely packed into the core for me to do anything with it."),
+                    new (AmLuna, "Still really cool though!"),
+
                 ]
             }},
         });

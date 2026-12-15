@@ -649,31 +649,31 @@
         "midrow": {
             "DemonCore" : {
                 "name" : "DEMON CORE",
-                "description" : "Necessary to use <c=keyword>DEMON ACTIONS</c> on Centi's cards."
+                "description" : "Necessary to use <c=keyword>DEMON ACTIONS</c> on Centi's cards. <c=downside>When attacked, it will move 1 space, pushing other CORES with it. If it is ever more than 1 space away from your ship, it is destroyed.</c>"
             },
             "AquaCore" : {
                 "name": "AQUA CORE",
-                "description": "Necessary to use <c=keyword>AQUA ACTIONS</c> on Centi's cards."
+                "description": "Necessary to use <c=keyword>AQUA ACTIONS</c> on Centi's cards. <c=downside>When attacked, it will move 1 space, pushing other CORES with it. If it is ever more than 1 space away from your ship, it is destroyed.</c>"
             },
             "StoneCore" : {
                 "name": "STONE CORE",
-                "description": "Necessary to use <c=keyword>STONE ACTIONS</c> on Centi's cards."
+                "description": "Necessary to use <c=keyword>STONE ACTIONS</c> on Centi's cards. <c=downside>When attacked, it will move 1 space, pushing other CORES with it. If it is ever more than 1 space away from your ship, it is destroyed.</c>"
             },
             "LavaCore" : {
                 "name": "LAVA CORE",
-                "description" : "Can be used in place of a <c=midrow>DEMON CORE</c> and <c=midrow>AQUA CORE</c>."
+                "description" : "Can be used in place of a <c=midrow>DEMON CORE</c> and <c=midrow>AQUA CORE</c>. <c=downside>When attacked, it will move 1 space, pushing other CORES with it. If it is ever more than 1 space away from your ship, it is destroyed.</c>"
             },
             "MossCore" : {
                 "name": "MOSS CORE",
-                "description" : "Can be used in place of a <c=midrow>STONE CORE</c> and <c=midrow>AQUA CORE</c>."
+                "description" : "Can be used in place of a <c=midrow>STONE CORE</c> and <c=midrow>AQUA CORE</c>. <c=downside>When attacked, it will move 1 space, pushing other CORES with it. If it is ever more than 1 space away from your ship, it is destroyed.</c>"
             },
             "BrimstoneCore" : {
                 "name": "BRIMSTONE CORE",
-                "description" : "Can be used in place of a <c=midrow>DEMON CORE</c> and <c=midrow>STONE CORE</c>."
+                "description" : "Can be used in place of a <c=midrow>DEMON CORE</c> and <c=midrow>STONE CORE</c>. <c=downside>When attacked, it will move 1 space, pushing other CORES with it. If it is ever more than 1 space away from your ship, it is destroyed.</c>"
             },
             "InfinityCore" : {
                 "name": "INFINITY CORE",
-                "description" : "Can be used in place of any <c=midrow>CORE</c>."
+                "description" : "Can be used in place of any <c=midrow>CORE</c>. <c=downside>When attacked, it will move 1 space, pushing other CORES with it. If it is ever more than 1 space away from your ship, it is destroyed.</c>"
             },
             "TempShieldDrone": {
                 "name": "TEMP SHIELD DRONE",
@@ -712,7 +712,7 @@
             },
             "DebrisNet": {
                 "name": "DEBRIS NET",
-                "description": "When a <c=midrow>CORE</c> is destroyed, launch an <c=keyword>asteroid</c>."
+                "description": "<c=midrow>CORES</c> can reach up to <c=keyword>2</c> spaces away from your ship before they are destroyed instead of <c=keyword>1</c>."
             },
             "ShieldStorage": {
                 "name": "SHIELD STORAGE",

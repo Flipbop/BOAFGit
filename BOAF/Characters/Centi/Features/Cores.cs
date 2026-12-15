@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using HarmonyLib;
 using Nanoray.PluginManager;
 using Nickel;
 
@@ -8,21 +10,53 @@ namespace Flipbop.BOAF;
 
 internal class Core : Asteroid
 {
-	public override List<CardAction>? GetActionsOnDestroyed(State s, Combat c, bool wasPlayer, int worldX)
+	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		List<CardAction> actions = new List<CardAction>();
+		ModEntry.Instance.Harmony.Patch(
+			original: AccessTools.DeclaredMethod(typeof(Combat), nameof(Combat.BeginCardAction)),
+			postfix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(Core_Distance_Destroy))
+		);
+	}
+
+	public void Core_Distance_Destroy(State s, Combat c)
+	{
 		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
 		{
-			actions =
-			[
-				new ASpawn()
-				{
-					thing = new Asteroid()
-				}
-			];
+			if (x <= s.ship.x - 2 || x >= s.ship.x + s.ship.parts.Count + 1 )
+			{
+				c.cardActions.Add(new AKillThisDrone() {droneX = x, fromPlayer = false});
+			}
 		}
+		else
+		{
+			if (x <= s.ship.x - 1 || x >= s.ship.x + s.ship.parts.Count )
+			{
+				c.cardActions.Add(new AKillThisDrone() {droneX = x, fromPlayer = false});
+			}
+		}
+	}
+	
+	public override bool Invincible()
+	{
+		return true;
+	}
+
+	public override List<CardAction>? GetActionsOnShotWhileInvincible(State s, Combat c, bool wasPlayer, int damage)
+	{
+		List<CardAction> actions = new List<CardAction>();
+		
+		actions.Add(new ASingleCoreMove() {droneX = x, fromPlayer = wasPlayer});
+		
 		return actions;
 	}
+
+	public override List<CardAction>? GetActionsOnBonkedWhileInvincible(State s, Combat c, bool wasPlayer, StuffBase thing)
+	{
+		List<CardAction> actions = new List<CardAction>();
+		
+		actions.Add(new ASingleCoreMove() {droneX = x, fromPlayer = wasPlayer});
+		
+		return actions;	}
 }
 
 internal class DemonCore : Core, IRegisterable
@@ -30,7 +64,7 @@ internal class DemonCore : Core, IRegisterable
 	private static ISpriteEntry DemonCoreSprite = null!;
 	private static ISpriteEntry DemonCoreIcon = null!;
 
-	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+	public new static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		DemonCoreSprite = ModEntry.Instance.DemonCoreSprite;
 		DemonCoreIcon = ModEntry.Instance.DemonCoreIcon;
@@ -72,7 +106,7 @@ internal class AquaCore : Core, IRegisterable
 	private static ISpriteEntry AquaCoreSprite = null!;
 	private static ISpriteEntry AquaCoreIcon = null!;
 
-	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+	public new static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		AquaCoreSprite = ModEntry.Instance.AquaCoreSprite;
 		AquaCoreIcon = ModEntry.Instance.AquaCoreIcon;
@@ -113,7 +147,7 @@ internal class StoneCore : Core, IRegisterable
 	private static ISpriteEntry StoneCoreSprite = null!;
 	private static ISpriteEntry StoneCoreIcon = null!;
 
-	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+	public new static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		StoneCoreSprite = ModEntry.Instance.StoneCoreSprite;
 		StoneCoreIcon = ModEntry.Instance.StoneCoreIcon;
@@ -154,7 +188,7 @@ internal sealed class LavaCore : Core, IRegisterable
 	private static ISpriteEntry LavaCoreSprite = null!;
 	private static ISpriteEntry LavaCoreIcon = null!;
 
-	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+	public new static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		LavaCoreSprite = ModEntry.Instance.LavaCoreSprite;
 		LavaCoreIcon = ModEntry.Instance.LavaCoreIcon;
@@ -199,7 +233,7 @@ internal sealed class BrimstoneCore : Core, IRegisterable
 	private static ISpriteEntry BrimstoneCoreSprite = null!;
 	private static ISpriteEntry BrimstoneCoreIcon = null!;
 
-	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+	public new static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		BrimstoneCoreSprite = ModEntry.Instance.BrimstoneCoreSprite;
 		BrimstoneCoreIcon = ModEntry.Instance.BrimstoneCoreIcon;
@@ -244,7 +278,7 @@ internal sealed class MossCore : Core, IRegisterable
 	private static ISpriteEntry MossCoreSprite = null!;
 	private static ISpriteEntry MossCoreIcon = null!;
 
-	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+	public new static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		MossCoreSprite = ModEntry.Instance.MossCoreSprite;
 		MossCoreIcon = ModEntry.Instance.MossCoreIcon;
@@ -288,7 +322,7 @@ internal sealed class InfinityCore : Core, IRegisterable
 	private static ISpriteEntry InfinityCoreSprite = null!;
 	private static ISpriteEntry InfinityCoreIcon = null!;
 
-	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+	public new static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		InfinityCoreSprite = ModEntry.Instance.InfinityCoreSprite;
 		InfinityCoreIcon = ModEntry.Instance.InfinityCoreIcon;
@@ -329,5 +363,42 @@ internal sealed class InfinityCore : Core, IRegisterable
 		}
 		return actions;
 	}
-	
 }
+
+public sealed class ASingleCoreMove : CardAction
+{
+	public required int droneX;
+	public bool fromPlayer = false; 
+  
+	public override void Begin(G g, State s, Combat c)
+	{
+		List<int> coresMoved = new List<int>();
+
+		if (!fromPlayer)
+		{
+			int x = droneX;
+			while (c.stuff.GetValueOrDefault(x) is Core)
+			{
+				coresMoved.Add(x);
+				x++;
+			}
+		}
+		else
+		{
+			int x = droneX;
+			while (c.stuff.GetValueOrDefault(x) is Core)
+			{
+				coresMoved.Add(x);
+				x--;
+			}
+		}
+
+		coresMoved.Reverse();
+		foreach (int xValue in coresMoved)
+		{
+			ADroneMove.DoMoveSingleDrone(s, c, xValue, fromPlayer? -1 : 1, fromPlayer);
+		}
+		
+	}
+}
+

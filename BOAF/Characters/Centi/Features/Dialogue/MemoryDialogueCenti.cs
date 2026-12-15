@@ -319,7 +319,7 @@ internal class MemoryDialogueCenti
                     new (AmCenti, "angry", "Nothing from you? Do you not have anything to say?"),
                     new (AmLivingCenti, "ghost", "...", true),
                     new (AmCenti, "cry", "You... you can't speak."),
-                    new (AmCenti, "sob", "Cull said that he can revive those that have died."),
+                    new (AmCenti, "sob", "Cull can revive those that have died."),
                     new (AmCenti, "cry", "But you... you aren't fully revived, are you?"),
                     new (AmLivingCenti, "ghost", "...", true),
                     new (AmCenti, "sad", "You.. you aren't fully dead."),

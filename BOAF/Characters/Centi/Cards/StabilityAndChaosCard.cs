@@ -32,11 +32,11 @@ internal sealed class StabilityAndChaosCard : Card, IRegisterable
 			artTint = "FFFFFF",
 			cost = upgrade switch
 			{
-				Upgrade.A => 0,
-				Upgrade.B => 2,
-				_ => 1
+				Upgrade.B => 1,
+				_ => 0
 			},
 			floppable = upgrade != Upgrade.B,
+			buoyant = upgrade == Upgrade.A
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)

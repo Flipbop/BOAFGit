@@ -2077,6 +2077,7 @@ public sealed class ModEntry : SimpleMod
 		_ = new MemoryDialogueLuna();		
 		_ = new StoryDialogueLuna();
 
+		_ = new Core();
 		_ = new CoreDependentManager();
 		_ = new DemonCoreCheckManager();
 		_ = new StoneCoreCheckManager();
