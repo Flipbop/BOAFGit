@@ -36,7 +36,7 @@ public sealed class ModEntry : SimpleMod
 	internal IStatusEntry EmpoweredStatus { get; }
 	internal IStatusEntry CloakedStatus { get; }
 	internal ISpriteEntry CullFullBody { get; set; }
-
+	internal ISpriteEntry FemCullFullBody { get; set; }
 	internal ISpriteEntry harvestAttackSprite { get; }
 	internal ISpriteEntry soulEnergySprite { get; }
 	internal ISpriteEntry soulDrainSprite { get; }
@@ -46,7 +46,10 @@ public sealed class ModEntry : SimpleMod
 	internal Spr UncommonCullBorder { get; }
 	internal Spr RareCullBorder { get; }
 	internal List<Spr> cullNeutralAnim { get; }
+	internal List<Spr> femCullNeutralAnim { get; }
 	internal List<Spr> cullGlowAnim { get; }
+	internal List<Spr> femCullGlowAnim { get; }
+	internal List<Spr> femCullMini { get; }
 	internal ISpriteEntry WispSprite { get; }
 	internal ISpriteEntry WispIcon { get; }
 	internal ISpriteEntry DormantWispIcon { get; }
@@ -55,6 +58,14 @@ public sealed class ModEntry : SimpleMod
 	internal ISpriteEntry GreaterWispIcon { get; }
 	internal ISpriteEntry DormantGreaterWispIcon { get; }
 	internal ISpriteEntry DormantGreaterWispSprite { get; }
+	
+	internal enum CharacterVariant
+	{
+		Default,
+		FemVariant
+	}
+
+	internal CharacterVariant currCharVariant;
 	#endregion
 	#region Jay
 	internal IDeckEntry JayDeck { get; }
@@ -476,11 +487,30 @@ public sealed class ModEntry : SimpleMod
 					.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/Neutral/{i}.png"))
 					.Sprite)
 			.ToList();
+		femCullNeutralAnim = Enumerable.Range(0, 4)
+			.Select(i =>
+				helper.Content.Sprites
+					.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/NeutralF/{i}.png"))
+					.Sprite)
+			.ToList();
 		cullGlowAnim = Enumerable.Range(0, 4)
 			.Select(i =>
 				helper.Content.Sprites
 					.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/Glow/{i}.png")).Sprite)
 			.ToList();
+		femCullGlowAnim = Enumerable.Range(0, 4)
+			.Select(i =>
+				helper.Content.Sprites
+					.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/GlowF/{i}.png")).Sprite)
+			.ToList();
+		femCullMini = Enumerable.Range(0, 4)
+			.Select(i =>
+				helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/mini.png"))
+					.Sprite)
+			.ToList();
+		
+		currCharVariant = CharacterVariant.Default;
+
 		WispSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Midrow/Wisp.png"));
 		WispIcon = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Icons/WispIcon.png"));
 		DormantWispIcon = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Icons/DormantWispIcon.png"));
@@ -585,6 +615,7 @@ public sealed class ModEntry : SimpleMod
 		KokoroApi = helper.ModRegistry.GetApi<IKokoroApi>("Shockah.Kokoro")!.V2;
 		DuoArtifactsApi = helper.ModRegistry.GetApi<IDuoArtifactsApi>("Shockah.DuoArtifacts");
 		ModSettings = helper.Storage.LoadJson<ModSettings>(helper.Storage.GetMainStorageFile("json"));
+		
 
 		helper.Events.OnModLoadPhaseFinished += (_, phase) =>
 		{
@@ -617,6 +648,7 @@ public sealed class ModEntry : SimpleMod
 		DynamicWidthCardAction.ApplyPatches(Harmony, logger);
 		SoulEnergyManager.ApplyPatches(Harmony, logger);
 		AHarvestAttack.ApplyPatches(Harmony, logger);
+		ReplaceSprites.ApplyPatches(Harmony, logger);
 		StardustManager.ApplyPatches(Harmony, logger);
 		ResidualDustManager.ApplyPatches(Harmony, logger);
 		
@@ -774,6 +806,87 @@ public sealed class ModEntry : SimpleMod
 				.ToList()
 		});
 		
+		
+		
+		
+		
+		#region Fem Sprites
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "neutralF",
+			Frames = femCullNeutralAnim
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "miniF",
+			Frames = femCullMini
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "gameoverF",
+			Frames = Enumerable.Range(0, 1)
+				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/GameOverF/{i}.png")).Sprite)
+				.ToList()
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "squintF",
+			Frames = Enumerable.Range(0, 4)
+				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/SquintF/{i}.png")).Sprite)
+				.ToList()
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "glowF",
+			Frames = femCullGlowAnim
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "nervousF",
+			Frames = Enumerable.Range(0, 4)
+				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/NervousF/{i}.png")).Sprite)
+				.ToList()
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "angryF",
+			Frames = Enumerable.Range(0, 4)
+				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/AngryF/{i}.png")).Sprite)
+				.ToList()
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "tearF",
+			Frames = Enumerable.Range(0, 4)
+				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/CryF/{i}.png")).Sprite)
+				.ToList()
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "sadF",
+			Frames = Enumerable.Range(0, 4)
+				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/SadF/{i}.png")).Sprite)
+				.ToList()
+		});
+		helper.Content.Characters.V2.RegisterCharacterAnimation(new()
+		{
+			CharacterType = CullDeck.UniqueName,
+			LoopTag = "sobF",
+			Frames = Enumerable.Range(0, 4)
+				.Select(i => helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"assets/Cull/Character/SobF/{i}.png")).Sprite)
+				.ToList()
+		});
+		#endregion
+		
 		SoulEnergyStatus = ModEntry.Instance.Helper.Content.Statuses.RegisterStatus("SoulEnergy", new()
 		{
 			Definition = new()
@@ -836,7 +949,9 @@ public sealed class ModEntry : SimpleMod
 		});
 		
 		//Vault.charsWithLore.Add(CullDeck.Deck);
-		CullFullBody = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/FullBody.png"));
+		CullFullBody = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/fullbody.png"));
+		FemCullFullBody = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/fullbodyF.png"));
+
 		BGRunWin.charFullBodySprites.Add(CullDeck.Deck, CullFullBody.Sprite);
 		#endregion
 		# region Jay Character
@@ -2061,6 +2176,7 @@ public sealed class ModEntry : SimpleMod
 		_ = new MemoryDialogueCull();		
 		_ = new StoryDialogueCull();
 		_ = new SoulPortraitManager();
+		_ = new AnimationHandler();
 
 		_ = new LessEnergyAllTurnsManager();
 		_ = new APartModManager();
@@ -2090,7 +2206,7 @@ public sealed class ModEntry : SimpleMod
 		
 		_ = new Backgrounds();
 		
-		//SetUpModSettings(helper);
+		SetUpModSettings(helper);
 	}
 
 
@@ -2121,9 +2237,22 @@ public sealed class ModEntry : SimpleMod
 				.SubscribeToOnMenuClose(_ => {
 					helper.Storage.SaveJson(helper.Storage.GetMainStorageFile("json"), ModSettings);
 				}));
+			SettingsEntries.Add(settingsApi.MakeCheckbox(
+				() => Localizations.Localize(["settings", "Fem Cull", "name"]),
+				() => ModSettings.femCull,
+				(_, _, to) => ModSettings.femCull = to)
+				.SetTooltips(() => [
+				new GlossaryTooltip("boafsettings.femcull")
+				{
+					Description = Localizations.Localize(["settings", "Fem Cull", "desc"])
+				}
+			]));
 		}
 	}
+	
+	
 }
 class ModSettings {
 	public readonly Dictionary<string, bool> enemiesDisabled = [];
+	public bool femCull = false;
 }

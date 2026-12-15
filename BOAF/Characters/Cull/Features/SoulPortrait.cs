@@ -34,16 +34,26 @@ internal class SoulPortraitManager
 		var soul = g.state.ship.Get(ModEntry.Instance.SoulEnergyStatus.Status);
 		if (soul < 10)
 		{
+			if (ModEntry.Instance.ModSettings.femCull)
+			{
+				character.loopTag = "neutralF";
+			}
 			character.loopTag = "neutral";
 			return;
 		}
 
 		if (soul >= 10)
 		{
-			character.loopTag = "glow";
+			if (ModEntry.Instance.ModSettings.femCull)
+			{
+				character.loopTag = "glowF";
+			}
+			else
+			{
+				character.loopTag = "glow";
+			}
 			return;
 		}
 
-		//character.loopTag = GetClosestAnimation(soul.Value).Tag;
 	}
 }

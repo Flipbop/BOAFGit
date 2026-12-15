@@ -881,7 +881,7 @@
     },
     "Eva":{
         "character": {
-            "name": "Eva",
+            "name": "EVA",
             "description": [
                 "<c=8A3388>Eva</c>",
                 "Your pilot in training.",
@@ -1170,6 +1170,15 @@
                 "name": "Acceptance",
                 "description": "Overcome grief."
             }
+        }
+    },
+    
+    "settings": 
+    {
+        "Fem Cull": 
+        {
+            "name": "Feminine Cull",
+            "desc": "Changes Cull's portrait and full body sprites to a more feminine look."
         }
     }
 }

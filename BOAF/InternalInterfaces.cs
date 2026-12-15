@@ -13,7 +13,7 @@ internal interface IRegisterableEnemy
 {
 	static ModSettings ModSettings => ModEntry.Instance.ModSettings;
 	static List<IModSettingsApi.IModSetting> SettingsEntries => ModEntry.Instance.SettingsEntries;
-	abstract static void Register(IModHelper helper);
+	static abstract void Register(IModHelper helper);
 
 	public static void MakeSetting(IModHelper helper, IEnemyEntry entry) {
 		if (helper.ModRegistry.GetApi<IModSettingsApi>("Nickel.ModSettings") is { } settingsApi) {
@@ -23,6 +23,8 @@ internal interface IRegisterableEnemy
 				(_, _, to) => ModSettings.enemiesDisabled[entry.Configuration.EnemyType.ToString()] = !to));
 		}
 	}
+	
+	
 
 	public static BattleType? IfEnabled(Type type, BattleType? battleType) {
 		return !ModSettings.enemiesDisabled.GetValueOrDefault(type.ToString()) ? battleType : null;
