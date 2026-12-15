@@ -18,11 +18,11 @@ internal sealed class DenialEnemy : AI, IRegisterableEnemy
 	public static void Register(IModHelper helper)
 	{
 		Type thisType = MethodBase.GetCurrentMethod()!.DeclaringType!;
-		IRegisterableEnemy.MakeSetting(helper, helper.Content.Enemies.RegisterEnemy(new() {
-			EnemyType = thisType,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Enemies", "ship","Denial", "name"]).Localize,
-			ShouldAppearOnMap = (_, map) => IRegisterableEnemy.IfEnabled(thisType, map is MemoryMap ? BattleType.Elite : null)
-		}));
+		//IRegisterableEnemy.MakeSetting(helper, helper.Content.Enemies.RegisterEnemy(new() {
+		//	EnemyType = thisType,
+		//	Name = ModEntry.Instance.AnyLocalizations.Bind(["Enemies", "ship","Denial", "name"]).Localize,
+		//	ShouldAppearOnMap = (_, map) => IRegisterableEnemy.IfEnabled(thisType, map is MemoryMap ? BattleType.Elite : null)
+		//}));
 		
 	}
 

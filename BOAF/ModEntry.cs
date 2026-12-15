@@ -651,6 +651,7 @@ public sealed class ModEntry : SimpleMod
 		ReplaceFullBodySprite.ApplyPatches(Harmony, logger);
 		StardustManager.ApplyPatches(Harmony, logger);
 		ResidualDustManager.ApplyPatches(Harmony, logger);
+		//Core.ApplyPatches(Harmony, logger);
 		
 		CullDeck = helper.Content.Decks.RegisterDeck("Cull", new()
 		{
@@ -735,7 +736,7 @@ public sealed class ModEntry : SimpleMod
 					new HarvestCard(),
 					new RealignCard(),
 					new WillOWispCard(),
-					new CannonColorless(),
+					new BasicShieldColorless(),
 					new DodgeColorless()
 					],
 				artifacts = [new SoulSiphonArtifact()]
@@ -1834,8 +1835,8 @@ public sealed class ModEntry : SimpleMod
             {
                 ship = new Ship()
                 {
-                    hull = 9,
-                    hullMax = 9,
+                    hull = 10,
+                    hullMax = 10,
                     shieldMaxBase = 3,
                     parts =
                     {
@@ -1902,8 +1903,8 @@ public sealed class ModEntry : SimpleMod
             {
                 ship = new Ship()
                 {
-                    hull = 10,
-                    hullMax = 10,
+                    hull = 11,
+                    hullMax = 11,
                     shieldMaxBase = 8,
                     parts =
                     {
@@ -1968,8 +1969,8 @@ public sealed class ModEntry : SimpleMod
             {
                 ship = new Ship()
                 {
-                    hull = 8,
-                    hullMax = 8,
+                    hull = 9,
+                    hullMax = 9,
                     shieldMaxBase = 6,
                     parts =
                     {
@@ -2029,8 +2030,8 @@ public sealed class ModEntry : SimpleMod
             {
                 ship = new Ship()
                 {
-                    hull = 8,
-                    hullMax = 8,
+                    hull = 9,
+                    hullMax = 9,
                     shieldMaxBase = 4,
                     parts =
                     {
@@ -2193,7 +2194,6 @@ public sealed class ModEntry : SimpleMod
 		_ = new MemoryDialogueLuna();		
 		_ = new StoryDialogueLuna();
 
-		_ = new Core();
 		_ = new CoreDependentManager();
 		_ = new DemonCoreCheckManager();
 		_ = new StoneCoreCheckManager();
