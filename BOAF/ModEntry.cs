@@ -505,7 +505,7 @@ public sealed class ModEntry : SimpleMod
 			.ToList();
 		femCullMini = Enumerable.Range(0, 4)
 			.Select(i =>
-				helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/mini.png"))
+				helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/miniF.png"))
 					.Sprite)
 			.ToList();
 		
@@ -648,7 +648,7 @@ public sealed class ModEntry : SimpleMod
 		DynamicWidthCardAction.ApplyPatches(Harmony, logger);
 		SoulEnergyManager.ApplyPatches(Harmony, logger);
 		AHarvestAttack.ApplyPatches(Harmony, logger);
-		ReplaceSprites.ApplyPatches(Harmony, logger);
+		ReplaceFullBodySprite.ApplyPatches(Harmony, logger);
 		StardustManager.ApplyPatches(Harmony, logger);
 		ResidualDustManager.ApplyPatches(Harmony, logger);
 		

@@ -13,7 +13,7 @@ internal class AnimationHandler
 {
     public static ModEntry Instance => ModEntry.Instance;
     
-    private static void DrawFace_Prefix(G g, Character __instance, ref string animTag, bool mini = false)
+    private static void DrawFace_Prefix(G g, Character __instance, ref string animTag, bool mini)
     {
         UpdateCharacterVariant(g.state);
 
@@ -57,7 +57,7 @@ internal class AnimationHandler
         
         ModEntry.Instance.Harmony.Patch(
             original: AccessTools.DeclaredMethod(typeof(Character), nameof(Character.DrawFace)),
-            postfix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(DrawFace_Prefix))
+            prefix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(DrawFace_Prefix))
         );
     }
 
