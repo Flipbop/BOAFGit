@@ -651,7 +651,7 @@ public sealed class ModEntry : SimpleMod
 		ReplaceFullBodySprite.ApplyPatches(Harmony, logger);
 		StardustManager.ApplyPatches(Harmony, logger);
 		ResidualDustManager.ApplyPatches(Harmony, logger);
-		//Core.ApplyPatches(Harmony, logger);
+		Core.ApplyPatches(Harmony, logger);
 		
 		CullDeck = helper.Content.Decks.RegisterDeck("Cull", new()
 		{

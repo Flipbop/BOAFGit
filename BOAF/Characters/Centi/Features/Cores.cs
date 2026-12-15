@@ -19,20 +19,20 @@ internal class Core : Asteroid
 		);
 	}
 
-	public void Core_Distance_Destroy(State s, Combat c)
+	public void Core_Distance_Destroy(G g, Combat __instance)
 	{
-		if (s.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
+		if (g.state.EnumerateAllArtifacts().Any((a) => a is DebrisNetArtifact))
 		{
-			if (x <= s.ship.x - 2 || x >= s.ship.x + s.ship.parts.Count + 1 )
+			if (x <= g.state.ship.x - 2 || x >= g.state.ship.x + g.state.ship.parts.Count + 1 )
 			{
-				c.cardActions.Add(new AKillThisDrone() {droneX = x, fromPlayer = false});
+				__instance.cardActions.Add(new AKillThisDrone() {droneX = x, fromPlayer = false});
 			}
 		}
 		else
 		{
-			if (x <= s.ship.x - 1 || x >= s.ship.x + s.ship.parts.Count )
+			if (x <= g.state.ship.x - 1 || x >= g.state.ship.x + g.state.ship.parts.Count )
 			{
-				c.cardActions.Add(new AKillThisDrone() {droneX = x, fromPlayer = false});
+				__instance.cardActions.Add(new AKillThisDrone() {droneX = x, fromPlayer = false});
 			}
 		}
 	}
