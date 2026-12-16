@@ -12,19 +12,17 @@ internal sealed class DoubleDownCard : Card, IRegisterable
 
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		//ModEntry.Instance.KokoroApi.CardRendering.RegisterHook(new Hook());
-
 		helper.Content.Cards.RegisterCard(MethodBase.GetCurrentMethod()!.DeclaringType!.Name, new()
 		{
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/HeavyArmoring.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "HeavyArmoring", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "DoubleDown", "name"]).Localize
 		});
 	}
 
@@ -33,10 +31,10 @@ internal sealed class DoubleDownCard : Card, IRegisterable
 		{
 			artTint = "FFFFFF",
 			cost = 1,
-			exhaust = upgrade != Upgrade.A,
+			retain = upgrade == Upgrade.A,
 			description =
 				ModEntry.Instance.Localizations.Localize([
-					"Jay", "card", "HeavyArmoring", "description", upgrade.ToString()
+					"Eva", "card", "DoubleDown", "description", upgrade.ToString()
 				]),
 		};
 
@@ -44,26 +42,10 @@ internal sealed class DoubleDownCard : Card, IRegisterable
 		=>upgrade switch
 		{
 			Upgrade.B => [
-				new APartModManager.APartModification {part = s.ship.parts[0]},
-				new APartModManager.APartModification {part = s.ship.parts[^1]}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 3, mode = AStatusMode.Mult, targetPlayer = true}
 			],
 			_ => [
-				new APartModManager.APartModification {part = s.ship.parts[0]}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 2, mode = AStatusMode.Mult, targetPlayer = true}
 			]
 		};
-	
-	private sealed class Hook : IKokoroApi.IV2.ICardRenderingApi.IHook
-	{
-		public Font? ReplaceTextCardFont(IKokoroApi.IV2.ICardRenderingApi.IHook.IReplaceTextCardFontArgs args)
-		{
-			if (args.Card is HeavyArmoringCard card)
-			{
-				if (card.upgrade == Upgrade.B)
-				{
-					return ModEntry.Instance.KokoroApi.Assets.PinchCompactFont;
-				}
-			}
-			return null;
-		}
-	}
 }

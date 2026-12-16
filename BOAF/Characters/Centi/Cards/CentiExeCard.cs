@@ -2,6 +2,8 @@ using Nanoray.PluginManager;
 using Nickel;
 using System.Collections.Generic;
 using System.Reflection;
+using daisyowl.text;
+using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
@@ -9,6 +11,8 @@ internal sealed class CentiExeCard : Card, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
+		ModEntry.Instance.KokoroApi.CardRendering.RegisterHook(new Hook());
+
 		helper.Content.Cards.RegisterCard("CentiExe", new()
 		{
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
@@ -63,5 +67,15 @@ internal sealed class CentiExeCard : Card, IRegisterable
 		});
 		
 		return actions;
+	}
+	
+	private sealed class Hook : IKokoroApi.IV2.ICardRenderingApi.IHook
+	{
+		public Font? ReplaceTextCardFont(IKokoroApi.IV2.ICardRenderingApi.IHook.IReplaceTextCardFontArgs args)
+		{
+			if (args.Card is not LastStandCard || args.Card.upgrade != Upgrade.B)
+				return null;
+			return ModEntry.Instance.KokoroApi.Assets.PinchCompactFont;
+		}
 	}
 }

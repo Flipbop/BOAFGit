@@ -16,12 +16,12 @@ internal sealed class DumpFuelCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/ShootingGallery.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay", "card", "ShootingGallery", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva", "card", "DumpFuel", "name"]).Localize
 		});
 	}
 
@@ -29,31 +29,30 @@ internal sealed class DumpFuelCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 1,
+			cost = upgrade switch
+			{
+				Upgrade.A => 1,
+				Upgrade.B => 3,
+				_ => 2
+			},
+			exhaust = true
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
-			Upgrade.A => [
-				new AAttack(){damage = GetDmg(s, 1)},
-				new AReconfigure(){Amount = 1},
-				new AAttack(){damage = GetDmg(s, 2)}
-			],
 			Upgrade.B =>
 			[
-				new AAttack(){damage = GetDmg(s, 1)},
-				new AReconfigure(){Amount = 1},
-				new AAttack(){damage = GetDmg(s, 1)},
-				new AReconfigure(){Amount = 1},
-				new AAttack(){damage = GetDmg(s, 1)}
+				new AVariableHint() {status = Status.evade},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 2* s.ship.Get(Status.evade), targetPlayer = true, xHint = 2},
+				new AStatus() {status = Status.evade, statusAmount = 0, targetPlayer = true, mode = AStatusMode.Set},
 			],
 			_ =>
 			[
-				new AAttack(){damage = GetDmg(s, 1)},
-				new AReconfigure(){Amount = 1},
-				new AAttack(){damage = GetDmg(s, 1)}
-
+				new AVariableHint() {status = Status.evade},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = s.ship.Get(Status.evade), targetPlayer = true, xHint = 1},
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = s.ship.Get(Status.evade), targetPlayer = true, xHint = 1},
+				new AStatus() {status = Status.evade, statusAmount = 0, targetPlayer = true, mode = AStatusMode.Set},
 			]
 
 		};

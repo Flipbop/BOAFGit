@@ -18,12 +18,12 @@ internal sealed class AlleviateCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/SignalRelay.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "SignalRelay", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "Alleviate", "name"]).Localize
 		});
 	}
 
@@ -31,23 +31,23 @@ internal sealed class AlleviateCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 1,
+			cost = 0,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.A => [
-				new ADetect(){Amount = 2},
-				new AStatus() {targetPlayer = true, status = ModEntry.Instance.SignalBoosterStatus.Status, statusAmount = 1}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, mode = AStatusMode.Set, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 2, targetPlayer = true}
 			],
 			Upgrade.B => [
-				new AStatus() {targetPlayer = true, status = ModEntry.Instance.SignalBoosterStatus.Status, statusAmount = 2},
-				new ADetect(){Amount = 1},
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, mode = AStatusMode.Set, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true}
 			],
 			_ => [
-				new ADetect(){Amount = 1},
-				new AStatus() {targetPlayer = true, status = ModEntry.Instance.SignalBoosterStatus.Status, statusAmount = 1}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, mode = AStatusMode.Set, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 1, targetPlayer = true}
 			]
 		};
 }

@@ -14,12 +14,12 @@ internal sealed class ThrottleEnginesCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay", "card", "LaunchCodes", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva", "card", "ThrottleEngines", "name"]).Localize
 		});
 	}
 
@@ -27,22 +27,56 @@ internal sealed class ThrottleEnginesCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.A ? 2 : 3,
-			exhaust	= true
+			cost = 2,
+			flippable = upgrade != Upgrade.B
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.B => [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.missiles, partName = "MISSILE BAY"},
-				new ASpawn(){fromPlayer = true, thing = new Missile{missileType = MissileType.normal}},
-				new AStatus(){status = Status.energyLessNextTurn, statusAmount = 1, targetPlayer = true}
+				new AAfterburnerHint() {secondStatus = Status.evade, hand = true},
+				new AMove() {dir = -1 * (s.ship.Get(ModEntry.Instance.AfterburnerStatus.Status) + s.ship.Get(Status.evade)), targetPlayer = true, isRandom = true},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 0, targetPlayer = true, mode = AStatusMode.Set},
+				new AStatus() {status = Status.evade, statusAmount = 0, targetPlayer = true, mode = AStatusMode.Set},
+			],
+			Upgrade.A => [
+				new AAfterburnerHint() {hand = true},
+				new AMove() {dir = -1 * s.ship.Get(ModEntry.Instance.AfterburnerStatus.Status), targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true, mode = AStatusMode.Set}
 			],
 			_ => [
-				new ASpawn(){fromPlayer = true, thing = new Missile{missileType = MissileType.normal}},
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.missiles, partName = "MISSILE BAY"},
-				new AStatus(){status = Status.energyLessNextTurn, statusAmount = 1, targetPlayer = true}
+				new AAfterburnerHint() {hand = true},
+				new AMove() {dir = -1 * s.ship.Get(ModEntry.Instance.AfterburnerStatus.Status), targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 0, targetPlayer = true, mode = AStatusMode.Set}
 			]
 		};
+	
+	public sealed class AAfterburnerHint : AVariableHint
+	{
+		public override Icon? GetIcon(State s)
+			=> new(ModEntry.Instance.afterburnerSprite.Sprite, null, Colors.textMain);
+
+
+		public override List<Tooltip> GetTooltips(State s)
+		{
+			List<GlossaryTooltip> tooltips = new List<GlossaryTooltip>();
+			if (secondStatus == Status.evade)
+			{
+				tooltips.Add(new GlossaryTooltip($"action.{ModEntry.Instance.Package.Manifest.UniqueName}::AfterburnerEvadeX")
+				{
+					Description = ModEntry.Instance.Localizations.Localize(["Eva","action", "CurrentAfterburnerEvade", "description"])
+				});
+			}
+			else
+			{
+				tooltips.Add(new GlossaryTooltip($"action.{ModEntry.Instance.Package.Manifest.UniqueName}::AfterburnerX")
+				{
+					Description = ModEntry.Instance.Localizations.Localize(["Eva","action", "CurrentAfterburner", "description"])
+				});
+			}
+
+			return new List<Tooltip>(tooltips);
+		}
+	}
 }

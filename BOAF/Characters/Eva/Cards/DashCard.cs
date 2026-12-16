@@ -15,12 +15,12 @@ internal sealed class DashCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/Amplifier.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "Amplifier", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "Dash", "name"]).Localize
 		});
 	}
 
@@ -28,20 +28,23 @@ internal sealed class DashCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 2,
-			buoyant = upgrade == Upgrade.B
+			cost = 1,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
+			Upgrade.B => [
+				new AStatus(){status = ModEntry.Instance.HoverStatus.Status, targetPlayer = true, statusAmount = 3, mode = AStatusMode.Set},
+				new AMove() {isRandom = true, dir = 1, targetPlayer = true},
+			],
 			Upgrade.A => [
-				new AStatus(){status = Status.tempShield, statusAmount = 2, targetPlayer = true},
-				new AStatus(){status = ModEntry.Instance.SignalBoosterStatus.Status, targetPlayer = true, statusAmount = 2}
+				new AMove() {isRandom = true, dir = 2, targetPlayer = true},
+				new AStatus(){status = ModEntry.Instance.HoverStatus.Status, targetPlayer = true, statusAmount = 3, mode = AStatusMode.Set}
 			],
 			_ => [
-				new AStatus(){status = Status.tempShield, statusAmount = 2, targetPlayer = true},
-				new AStatus(){status = ModEntry.Instance.SignalBoosterStatus.Status, targetPlayer = true, statusAmount = 1}
+				new AMove() {isRandom = true, dir = 2, targetPlayer = true},
+				new AStatus(){status = ModEntry.Instance.HoverStatus.Status, targetPlayer = true, statusAmount = 2, mode = AStatusMode.Set}
 			]
 		};
 }

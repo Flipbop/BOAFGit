@@ -15,12 +15,12 @@ internal sealed class EngageCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/Reorganize.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "Reorganize", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "Engage", "name"]).Localize
 		});
 	}
 
@@ -35,12 +35,11 @@ internal sealed class EngageCard : Card, IRegisterable
 		=> upgrade switch
 		{
 			Upgrade.B => [
-				new AStatus() {status = Status.evade, statusAmount = 1, targetPlayer = true},
-				new AReconfigure(){Amount = 2}
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 3, targetPlayer = true},
+
 			],
 			_ => [
-				new AStatus() {status = Status.evade, statusAmount = 1, targetPlayer = true},
-				new AReconfigure(){Amount = 1}
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 2, targetPlayer = true},
 			]
 		};
 }

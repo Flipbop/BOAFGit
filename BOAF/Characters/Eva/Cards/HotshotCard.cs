@@ -19,12 +19,12 @@ internal sealed class HotshotCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/BareMinimum.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "BareMinimum", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "Hotshot", "name"]).Localize
 		});
 	}
 
@@ -32,7 +32,7 @@ internal sealed class HotshotCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.A? 2:3,
+			cost = upgrade == Upgrade.A? 1:2,
 			exhaust = true
 		};
 
@@ -40,13 +40,11 @@ internal sealed class HotshotCard : Card, IRegisterable
 		=> upgrade switch
 		{
 			Upgrade.B => [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.empty, partName = "SCAFFOLDING"},
-				new ADetect(){Amount = 1},
-				new AStatus(){status = Status.energyLessNextTurn, statusAmount = 1, targetPlayer = true}
+				new AStatus() {status = ModEntry.Instance.HotshotStatus.Status, statusAmount = 2, targetPlayer =  true}
+
 			],
 			_ => [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.empty, partName = "SCAFFOLDING"},
-				new AStatus(){status = Status.energyLessNextTurn, statusAmount = 1, targetPlayer = true}
+				new AStatus() {status = ModEntry.Instance.HotshotStatus.Status, statusAmount = 1, targetPlayer =  true}
 			]
 		};
 	

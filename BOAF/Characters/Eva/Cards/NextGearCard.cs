@@ -6,7 +6,7 @@ using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class NextGearCard : Card, IRegisterable
+internal sealed class NextGearCard : Card, IRegisterable, IHasCustomCardTraits
 {
 
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
@@ -16,38 +16,46 @@ internal sealed class NextGearCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/EscapePlan.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "EscapePlan", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "NextGear", "name"]).Localize
 		});
 	}
 
+	public IReadOnlySet<ICardTraitEntry> GetInnateTraits(State state)
+	{
+		this.SetIsCoreDependent(true);
+		HashSet<ICardTraitEntry> cardTraitEntries = new HashSet<ICardTraitEntry>()
+		{
+			ModEntry.Instance.MomentumTrait
+		};
+		return cardTraitEntries;
+	}
+	
 	public override CardData GetData(State state)
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.B? 3:2,
+			cost = 2,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.A => [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
-				new ADetect(){Amount = 3}
+				new AStatus() {status = Status.evade, statusAmount = 3, targetPlayer = true, mode = AStatusMode.Set},
+				new AStatus() {status = Status.loseEvadeNextTurn, statusAmount = 1, targetPlayer = true},
 			],
 			Upgrade.B => [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
-				new AReconfigure(){Amount = 1},
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
-				new ADetect(){Amount = 2}
+				new AStatus() {status = Status.evade, statusAmount = 2, targetPlayer = true},
+				new AStatus() {status = Status.loseEvadeNextTurn, statusAmount = 1, targetPlayer = true},
 			],
 			_=> [
-				new APartModManager.APartRebuild(){part = s.ship.parts[0], newPartType = PType.wing},
-				new ADetect(){Amount = 2}
+				new AStatus() {status = Status.evade, statusAmount = 2, targetPlayer = true, mode = AStatusMode.Set},
+				new AStatus() {status = Status.loseEvadeNextTurn, statusAmount = 1, targetPlayer = true},
 			]
 		};
 }

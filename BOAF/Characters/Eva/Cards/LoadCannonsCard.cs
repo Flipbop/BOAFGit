@@ -11,19 +11,17 @@ internal sealed class LoadCannonsCard : Card, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		ModEntry.Instance.KokoroApi.CardRendering.RegisterHook(new Hook());
-		
 		helper.Content.Cards.RegisterCard(MethodBase.GetCurrentMethod()!.DeclaringType!.Name, new()
 		{
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/FactoryReset.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "FactoryReset", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "LoadCannons", "name"]).Localize
 		});
 	}
 
@@ -31,35 +29,25 @@ internal sealed class LoadCannonsCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 1,
-			description =
-				ModEntry.Instance.Localizations.Localize([
-					"Jay", "card", "FactoryReset", "description", upgrade.ToString()
-				]),
-			retain = true,
-			recycle = upgrade == Upgrade.B
+			cost = 3,
+			exhaust = true,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.A => [
-				new AFactoryResetManager.AFactoryReset(),
-				new ADetect(){Amount = 3}
+				new AStatus() {status = Status.strafe, statusAmount = 1, targetPlayer = true},
+				new AStatus() {status = Status.evade, statusAmount = 1, targetPlayer = true, mode = AStatusMode.Set},
+			],
+			Upgrade.B => [
+				new AStatus() {status = Status.strafe, statusAmount = 2, targetPlayer = true},
+				new AStatus() {status = Status.evade, statusAmount = 0, targetPlayer = true, mode = AStatusMode.Set},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 0, targetPlayer = true, mode = AStatusMode.Set},
 			],
 			_ => [
-				new AFactoryResetManager.AFactoryReset(),
-				new ADetect(){Amount = 2}
+				new AStatus() {status = Status.strafe, statusAmount = 1, targetPlayer = true},
+				new AStatus() {status = Status.evade, statusAmount = 0, targetPlayer = true, mode = AStatusMode.Set},
 			]
 		};
-	
-	private sealed class Hook : IKokoroApi.IV2.ICardRenderingApi.IHook
-	{
-		public Font? ReplaceTextCardFont(IKokoroApi.IV2.ICardRenderingApi.IHook.IReplaceTextCardFontArgs args)
-		{
-			if (args.Card is not FactoryResetCard)
-				return null;
-			return ModEntry.Instance.KokoroApi.Assets.PinchCompactFont;
-		}
-	}
 }

@@ -17,12 +17,12 @@ internal sealed class ClickHeelsCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "CommandCenter", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "ClickHeels", "name"]).Localize
 		});
 	}
 
@@ -37,17 +37,15 @@ internal sealed class ClickHeelsCard : Card, IRegisterable
 		=> upgrade switch
 		{
 			Upgrade.B => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.cockpit, partName = "COCKPIT"},
-				new ADetect(){Amount = 1},
-				new AReconfigure(){Amount = 1}
+				new AStatus() {status = Status.hermes, statusAmount = 3, targetPlayer = true},
 			],
 			Upgrade.A => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.cockpit, partName = "COCKPIT"},
-				new ADetect(){Amount = 2}
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 2, targetPlayer = true},
+				new AStatus() {status = Status.hermes, statusAmount = 1, targetPlayer = true},
 			],
 			_ => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.cockpit, partName = "COCKPIT"},
-				new ADetect(){Amount = 1}
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
+				new AStatus() {status = Status.hermes, statusAmount = 1, targetPlayer = true},
 			]
 		};
 }

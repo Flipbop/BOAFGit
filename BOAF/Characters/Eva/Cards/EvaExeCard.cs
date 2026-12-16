@@ -46,7 +46,7 @@ internal sealed class EvaExeCard : Card, IRegisterable
 				canSkip = false,
 				inCombat = true,
 				discount = -1,
-				dialogueSelector = $".summon{ModEntry.Instance.JayDeck.UniqueName}"
+				dialogueSelector = $".summon{ModEntry.Instance.EvaDeck.UniqueName}"
 			}
 		];
 }

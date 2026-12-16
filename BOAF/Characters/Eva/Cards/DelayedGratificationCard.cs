@@ -6,7 +6,7 @@ using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class DelayedGratificationCard : Card, IRegisterable
+internal sealed class DelayedGratificationCard : Card, IRegisterable, IHasCustomCardTraits
 {
 
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
@@ -17,36 +17,44 @@ internal sealed class DelayedGratificationCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/ReadTheContract.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "ReadTheContract", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "DelayedGratification", "name"]).Localize
 		});
 	}
-
+	public IReadOnlySet<ICardTraitEntry> GetInnateTraits(State state)
+	{
+		this.SetIsCoreDependent(true);
+		HashSet<ICardTraitEntry> cardTraitEntries = new HashSet<ICardTraitEntry>()
+		{
+			ModEntry.Instance.MomentumTrait
+		};
+		return cardTraitEntries;
+	}
 	public override CardData GetData(State state)
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 1,
+			cost = upgrade == Upgrade.B? 1 : 2,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.A => [
-				new ADetect(){Amount = 2}
-
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
 			],
 			Upgrade.B => [
-				new ADetect(){Amount = 1},
-				new AReconfigure(){Amount = 1},
-				new ADetect(){Amount = 1}
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
 			],
 			_ => [
-				new ADetect(){Amount = 1}
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 0, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
+
 			]
 		};
 }

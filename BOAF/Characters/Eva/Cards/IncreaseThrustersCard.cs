@@ -7,7 +7,7 @@ using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class IncreaseThrustersCard : Card, IRegisterable
+internal sealed class IncreaseThrustersCard : Card, IRegisterable, IHasCustomCardTraits
 {
 
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
@@ -17,34 +17,49 @@ internal sealed class IncreaseThrustersCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "Shift", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "IncreaseThrusters", "name"]).Localize
 		});
 		
 	}
-
+	
+	public IReadOnlySet<ICardTraitEntry> GetInnateTraits(State state)
+	{
+		this.SetIsCoreDependent(true);
+		HashSet<ICardTraitEntry> cardTraitEntries = new HashSet<ICardTraitEntry>()
+		{
+			ModEntry.Instance.MomentumTrait
+		};
+		return cardTraitEntries;
+	}
 	public override CardData GetData(State state)
 		=> new()
 		{
 			artTint = "FFFFFF",
 			cost = 1,
-			flippable = upgrade == Upgrade.A
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.B => [
-				new AMove(){dir = 3, targetPlayer = true},
-				new AReconfigure(){Amount = 2}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = -2, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 1, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 1, targetPlayer = true}
+			],
+			Upgrade.A => [
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = -2, targetPlayer = true, mode = AStatusMode.Set},
+				new AMove() {isRandom = true, dir = 2, targetPlayer = true},
 			],
 			_ => [
-				new AMove(){dir = 2, targetPlayer = true},
-				new AReconfigure(){Amount = 1}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = -2, targetPlayer = true, mode = AStatusMode.Set},
+				new AMove() {isRandom = true, dir = 1, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 1, targetPlayer = true}
+
 			]
 		};
 }

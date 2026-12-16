@@ -41,13 +41,13 @@ internal sealed class NebulaCard : Card, IRegisterable
 		List<CardAction> actions = new();
 		
 		CardAction actionB = ModEntry.Instance.KokoroApi.ActionCosts
-			.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 4),
+			.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 3),
 				new AAttack(){damage = GetDmg(s,7), stunEnemy = true}).AsCardAction;
 		CardAction actionA = ModEntry.Instance.KokoroApi.ActionCosts
-			.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 3),
+			.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 2),
 				new AAttack(){damage = GetDmg(s,5), stunEnemy = true}).AsCardAction;
 		CardAction actionNone = ModEntry.Instance.KokoroApi.ActionCosts
-			.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 3),
+			.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 2),
 				new AAttack(){damage = GetDmg(s,4), stunEnemy = true}).AsCardAction;
 		
 		actionB.disabled = flipped;

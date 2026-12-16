@@ -6,7 +6,7 @@ using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class ShimmeyCard : Card, IRegisterable
+internal sealed class ShimmyCard : Card, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
@@ -15,12 +15,12 @@ internal sealed class ShimmeyCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/CommsHub.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "CommsHub", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "Shimmy", "name"]).Localize
 		});
 	}
 
@@ -28,22 +28,23 @@ internal sealed class ShimmeyCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.B? 0:1,
-			exhaust = true
+			cost = 0,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
+			Upgrade.B => [
+				new AMove() {isRandom = true, dir = 2, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 3, targetPlayer = true},
+			],
 			Upgrade.A => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.comms, partName = "COMMS"},
-				new ADetect(){Amount = 2},
-				new AStatus(){status = Status.shield, statusAmount = 1, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 3, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 1, targetPlayer = true},
 			],
 			_ => [
-				new APartModManager.APartRebuild{part = s.ship.parts[0], newPartType = PType.comms, partName = "COMMS"},
-				new ADetect(){Amount = 1},
-				new AStatus(){status = Status.shield, statusAmount = 1, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 2, targetPlayer = true},
+				new AMove() {isRandom = true, dir = 1, targetPlayer = true},
 			]
 		};
 }

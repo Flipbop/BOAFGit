@@ -30,8 +30,9 @@ internal sealed class PiercingLightCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.A ? 0 : 1,
-			floppable = true
+			cost = 0,
+			floppable = true,
+			
 		};
 
 	
@@ -40,21 +41,28 @@ internal sealed class PiercingLightCard : Card, IRegisterable
 	{
 		List<CardAction> actions = new();
 		
-		CardAction actionB = ModEntry.Instance.KokoroApi.ActionCosts
-		.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 2),
-			new AAttack(){damage = GetActualDamage(s, 5), piercing = true}).AsCardAction;
+		CardAction actionA = ModEntry.Instance.KokoroApi.ActionCosts
+		.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 1),
+			new AAttack(){damage = GetActualDamage(s, 4), piercing = true}).AsCardAction;
 		CardAction actionNone = ModEntry.Instance.KokoroApi.ActionCosts
 		.MakeCostAction(ModEntry.Instance.KokoroApi.ActionCosts.MakeResourceCost(new StardustCost(), 1),
 			new AAttack(){damage = GetActualDamage(s, 3), piercing = true}).AsCardAction;
 		
-		actionB.disabled = flipped;
+		actionA.disabled = flipped;
 		actionNone.disabled = flipped;
 		
-		if (upgrade == Upgrade.B)
+		if (upgrade == Upgrade.A)
 		{
-			actions.Add(actionB);
+			actions.Add(actionA);
 			actions.Add(new ADummyAction());
 			actions.Add(new AAttack(){damage = GetActualDamage(s, 2), piercing = true, disabled = !flipped});
+		} else if (upgrade == Upgrade.B)
+		{
+			actions.Add(actionNone);
+			actions.Add(new AStatus() {status = Status.stunCharge, statusAmount = 1, targetPlayer = true, disabled = flipped});
+			actions.Add(new ADummyAction());
+			actions.Add(new AAttack(){damage = GetActualDamage(s, 1), piercing = true, disabled = !flipped});
+			actions.Add(new AStatus() {status = Status.stunCharge, statusAmount = 1, targetPlayer = true, disabled = !flipped});
 		} else 
 		{
 			actions.Add(actionNone);

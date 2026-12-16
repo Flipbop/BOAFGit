@@ -53,7 +53,7 @@ internal sealed class InstantFreezeCard : Card, IRegisterable
 			actions.Add(actionA);
 			actions.Add(new ADummyAction());
 			actions.Add(new AStatus() { status = Status.lockdown, statusAmount = 2, targetPlayer = false, disabled  = !flipped});
-			actions.Add(new AStatus() { status = Status.lockdown, statusAmount = 1, targetPlayer = true, disabled  = !flipped});
+			actions.Add(new AStatus() { status = Status.lockdown, statusAmount = 2, targetPlayer = true, disabled  = !flipped});
 		} else if (upgrade == Upgrade.B)
 		{
 			actions.Add(actionB);
@@ -62,7 +62,7 @@ internal sealed class InstantFreezeCard : Card, IRegisterable
 			actions.Add(actionNone);
 			actions.Add(new ADummyAction());
 			actions.Add(new AStatus() { status = Status.lockdown, statusAmount = 1, targetPlayer = false, disabled  = !flipped});
-			actions.Add(new AStatus() { status = Status.lockdown, statusAmount = 1, targetPlayer = true, disabled  = !flipped});
+			actions.Add(new AStatus() { status = Status.lockdown, statusAmount = 2, targetPlayer = true, disabled  = !flipped});
 		}
 		return actions;
 	}

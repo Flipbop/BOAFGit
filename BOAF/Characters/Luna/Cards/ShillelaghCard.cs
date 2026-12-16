@@ -54,20 +54,20 @@ internal sealed class ShillelaghCard : Card, IRegisterable
 			actions.Add(actionA);
 			actions.Add(new ADrawCard(){count = 1});
 			actions.Add(new ADummyAction());
-			actions.Add(new AStatus() { status = Status.stunCharge, statusAmount = 1, targetPlayer = true });
-			actions.Add(new ADrawCard(){count = 1});
+			actions.Add(new AStatus() { status = Status.stunCharge, statusAmount = 1, targetPlayer = true, disabled = !flipped});
+			actions.Add(new ADrawCard(){count = 1, disabled = !flipped});
 		} else if (upgrade == Upgrade.B)
 		{
 			actions.Add(actionB);
 			actions.Add(new ADrawCard(){count = 2});
 			actions.Add(new ADummyAction());
-			actions.Add(new ADrawCard(){count = 2});
+			actions.Add(new ADrawCard(){count = 2, disabled = !flipped});
 		} else 
 		{
 			actions.Add(actionNone);
 			actions.Add(new ADrawCard(){count = 1});
 			actions.Add(new ADummyAction());
-			actions.Add(new ADrawCard(){count = 1});
+			actions.Add(new ADrawCard(){count = 1, disabled = !flipped});
 		}
 		return actions;
 	}

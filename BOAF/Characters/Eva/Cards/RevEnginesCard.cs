@@ -16,12 +16,12 @@ internal sealed class RevEnginesCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/SensoryShot.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "SensoryShot", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "RevEngines", "name"]).Localize
 		});
 	}
 
@@ -29,23 +29,27 @@ internal sealed class RevEnginesCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 2,
+			cost = 1,
+			floppable = upgrade == Upgrade.B
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
 			Upgrade.B => [
-				new ADetect{Amount = 1},
-				new AAttack{damage = GetDmg(s, 2), piercing = true}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, targetPlayer = true, disabled = flipped},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true, disabled = flipped},
+				new ADummyAction(),
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = -1, targetPlayer = true, disabled = !flipped},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true, disabled = !flipped},
 			],
 			Upgrade.A => [
-				new ADetect{Amount = 1},
-				new AAttack{damage = GetDmg(s, 3)}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 2, targetPlayer = true},
 			],
 			_ => [
-				new ADetect{Amount = 1},
-				new AAttack{damage = GetDmg(s, 2)}
+				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
 			],
 		};
 }

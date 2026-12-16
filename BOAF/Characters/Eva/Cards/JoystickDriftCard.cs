@@ -14,12 +14,12 @@ internal sealed class JoystickDriftCard : Card, IRegisterable
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/JumpTheLine.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay", "card", "JumpTheLine", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva", "card", "JoystickDrift", "name"]).Localize
 		});
 	}
 
@@ -27,16 +27,25 @@ internal sealed class JoystickDriftCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.A? 0 : 1,
-			recycle = upgrade == Upgrade.B,
-			retain = true
+			cost = 1,
+			flippable = true,
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
 		=> upgrade switch
 		{
+			Upgrade.A => [
+				new AMove() {dir = 1, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 3, targetPlayer = true},
+			],
+			Upgrade.B => [
+				new AMove() {dir = 2, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
+			],
 			_ => [
-				new AReconfigure(){Amount = 2}
+				new AMove() {dir = 1, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 2, targetPlayer = true},
+
 			]
 		};
 }

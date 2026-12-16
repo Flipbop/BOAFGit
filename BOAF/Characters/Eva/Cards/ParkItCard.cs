@@ -12,19 +12,17 @@ internal sealed class ParkItCard : Card, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		ModEntry.Instance.KokoroApi.CardRendering.RegisterHook(new Hook());
-
 		helper.Content.Cards.RegisterCard(MethodBase.GetCurrentMethod()!.DeclaringType!.Name, new()
 		{
 			CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				deck = ModEntry.Instance.JayDeck.Deck,
+				deck = ModEntry.Instance.EvaDeck.Deck,
 				rarity = ModEntry.GetCardRarity(MethodBase.GetCurrentMethod()!.DeclaringType!),
 				upgradesTo = [Upgrade.A, Upgrade.B]
 			},
 			Art = StableSpr.cards_colorless,//helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Jay/Cards/Overuse.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Jay","card", "Overuse", "name"]).Localize
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","card", "ParkIt", "name"]).Localize
 		});
 	}
 
@@ -32,11 +30,10 @@ internal sealed class ParkItCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = upgrade == Upgrade.A ?  2 : 3,
-			exhaust = true,
+			cost = upgrade == Upgrade.A ?  0 : 1,
 			description =
 				ModEntry.Instance.Localizations.Localize([
-					"Jay", "card", "Overuse", "description", upgrade.ToString()
+					"Eva", "card", "ParkIt", "description", upgrade.ToString()
 				]),
 		};
 
@@ -46,26 +43,15 @@ internal sealed class ParkItCard : Card, IRegisterable
 			
 				Upgrade.B =>
 				[
-					new ADetect(){Amount = 5},
-					new APartModManager.APartModification(){part = s.ship.parts[0], modifier = PDamMod.brittle}
+					new AMove() {isRandom = true, dir = 3, targetPlayer = true},
+					new AAddCard() {destination = CardDestination.Hand, card = new TrashAnchor() {upgrade = Upgrade.A, exhaustOverride = true}}
 				],
 				_ =>
 				[
-					new ADetect(){Amount = 4},
-					new APartModManager.APartModification(){part = s.ship.parts[0], modifier = PDamMod.weak}
+					new AAddCard() {destination = CardDestination.Hand, card = new TrashAnchor() {upgrade = Upgrade.A, exhaustOverride = true}}
 				]
 			
 		};
-	
-	private sealed class Hook : IKokoroApi.IV2.ICardRenderingApi.IHook
-	{
-		public Font? ReplaceTextCardFont(IKokoroApi.IV2.ICardRenderingApi.IHook.IReplaceTextCardFontArgs args)
-		{
-			if (args.Card is not OveruseCard)
-				return null;
-			return ModEntry.Instance.KokoroApi.Assets.PinchCompactFont;
-		}
-	}
 
 }
 

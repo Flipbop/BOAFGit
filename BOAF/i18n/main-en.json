@@ -712,7 +712,7 @@
             },
             "DebrisNet": {
                 "name": "DEBRIS NET",
-                "description": "<c=midrow>CORES</c> can reach up to <c=keyword>2</c> spaces away from your ship before they are destroyed instead of <c=keyword>1</c>."
+                "description": "<c=midrow>CORES</c> can reach <c=keyword>1</c> space further away from your ship before they are destroyed."
             },
             "ShieldStorage": {
                 "name": "SHIELD STORAGE",
@@ -881,9 +881,9 @@
     },
     "Eva":{
         "character": {
-            "name": "EVA",
+            "name": "Eva",
             "description": [
-                "<c=8A3388>Eva</c>",
+                "<c=ff5349>EVA</c>",
                 "Your pilot in training.",
                 "Her cards have a lot of <c=keyword>random movement</c>, but she also is able to force random movement to go where she wants."
             ]
@@ -909,9 +909,23 @@
             },
             "TempAfterburner": {
                 "name": "Temp Afterburner",
-                "description": "At any time during your turn, you can spend 1 <c=status>TEMP AFTERBURNER</c> to move 1 in a <c=keyword>random direction</c>. <C=downside>Lose all TEMP AFTERBURNER when your turn ends.</c>"
+                "description": "At any time during your turn, you can spend 1 <c=status>TEMP AFTERBURNER</c> to move 1 in a <c=keyword>random direction</c>. <c=downside>Lose all TEMP AFTERBURNER when your turn ends.</c>"
             }
         },
+        "cardtrait": {
+            "Momentum": {
+                "name": "MOMENTUM",
+                "description": "All status effects this card gives are increased by <c=keyword>1</c> for every movement you made this turn."
+            }
+        },
+        "action": {
+            "CurrentAfterburner": {
+                "description": "<c=action>X</c> = The amount of <c=status>AFTERBURNER</c> you currently have."
+            },
+            "CurrentAfterburnerEvade": {
+                "description": "<c=action>X</c> = The amount of <c=status>AFTERBURNER & EVADE</c> you currently have."
+            }
+        }, 
         
         "artifact": {
             
@@ -975,7 +989,12 @@
                 "name": "Shimmy"
             },
             "InvertControls": {
-                "name": "Invert Controls"
+                "name": "Invert Controls",
+                "description": {
+                    "None": "<c=keyword>Invert</c> your current amount of <c=status>HOVER</c>.",
+                    "A": "<c=keyword>Invert</c> your current amount of <c=status>HOVER</c>.",
+                    "B": "<c=keyword>Invert</c> your current amount of <c=status>HOVER</c>."
+                }
             },
             "JoystickDrift": {
                 "name": "Joystick Drift"

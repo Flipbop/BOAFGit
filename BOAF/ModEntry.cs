@@ -159,6 +159,10 @@ public sealed class ModEntry : SimpleMod
 	internal ISpriteEntry afterburnerSprite { get; }
 	internal ISpriteEntry hotshotSprite { get; }
 	internal ISpriteEntry tempAfterburnerSprite { get; }
+	internal ICardTraitEntry MomentumTrait { get; }
+	internal ISpriteEntry MomentumIcon { get; }
+
+
 	#endregion
 	
 	#region Ships
@@ -251,7 +255,7 @@ public sealed class ModEntry : SimpleMod
 		typeof(InvertControlsCard),
 		typeof(JoystickDriftCard),
 		typeof(RevEnginesCard),
-		typeof(ShimmeyCard),
+		typeof(ShimmyCard),
 	];
 
 	internal static IReadOnlyList<Type> UncommonCardTypes { get; } = [
@@ -356,8 +360,8 @@ public sealed class ModEntry : SimpleMod
 		typeof(CullExeCard),
 		typeof(JayExeCard),
 		typeof(LunaExeCard),
-		typeof(CentiExeCard)
-		//typeof(EvaExeCard)
+		typeof(CentiExeCard),
+		typeof(EvaExeCard)
 	];
 
 	internal static IEnumerable<Type> AllCardTypes { get; }
@@ -570,6 +574,7 @@ public sealed class ModEntry : SimpleMod
 		afterburnerSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/Afterburner.png"));
 		hotshotSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/Hotshot.png"));
 		tempAfterburnerSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/TempAfterburner.png"));
+		MomentumIcon = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Icons/Momentum.png"));
 
 		
 		thanatosWingSprite = helper.Content.Ships.RegisterPart("ThanatosWing", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Thanatos/thanatos_wing.png")).Sprite }).UniqueName;
@@ -687,9 +692,8 @@ public sealed class ModEntry : SimpleMod
 		{
 			Definition = new() { color = new("ff5349"), titleColor = Colors.black },
 			DefaultCardArt = StableSpr.cards_colorless,
-			BorderSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/FrameCommon.png")).Sprite,
+			BorderSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/CardFrame.png")).Sprite,
 			Name = this.AnyLocalizations.Bind(["Eva","character", "name"]).Localize,
-			ShineColorOverride = _ => new Color(0, 0, 0),
 		});
 		
 		foreach (var registerableType in RegisterableTypes)
@@ -1333,7 +1337,7 @@ public sealed class ModEntry : SimpleMod
 			Tooltips = (state, card) => [
 				new GlossaryTooltip($"action.{Instance.Package.Manifest.UniqueName}::Shimmered")
 				{
-					Icon = CoreDependentIcon.Sprite,
+					Icon = ShimmeredIcon.Sprite,
 					TitleColor = Colors.cardtrait,
 					Title = Localizations.Localize(["Luna","cardtrait", "Shimmered", "name"]),
 					Description = Localizations.Localize(["Luna","cardtrait", "Shimmered", "description"])
@@ -1772,14 +1776,27 @@ public sealed class ModEntry : SimpleMod
 				.ToList()
 		});
 		
-		
+		MomentumTrait = helper.Content.Cards.RegisterTrait("Momentum", new()
+		{
+			Name = this.AnyLocalizations.Bind(["Eva","cardtrait", "Momentum", "name"]).Localize,
+			Icon = (state, card) => MomentumIcon.Sprite,
+			Tooltips = (state, card) => [
+				new GlossaryTooltip($"action.{Instance.Package.Manifest.UniqueName}::Momentum")
+				{
+					Icon = MomentumIcon.Sprite,
+					TitleColor = Colors.cardtrait,
+					Title = Localizations.Localize(["Eva","cardtrait", "Momentum", "name"]),
+					Description = Localizations.Localize(["Eva","cardtrait", "Momentum", "description"])
+				}
+			]
+		});
 		
 		HoverStatus = ModEntry.Instance.Helper.Content.Statuses.RegisterStatus("Hover", new()
 		{
 			Definition = new()
 			{
 				icon = hoverSprite.Sprite,
-				color = new("670099"),
+				color = new("df7126"),
 				isGood = true,
 			},
 			Name = AnyLocalizations.Bind(["Eva", "status", "Hover", "name"]).Localize,
@@ -1791,8 +1808,8 @@ public sealed class ModEntry : SimpleMod
 			Definition = new()
 			{
 				icon = afterburnerSprite.Sprite,
-				color = new("008c81"),
-				isGood = false,
+				color = new("9fd0ff"),
+				isGood = true,
 			},
 			Name = AnyLocalizations.Bind(["Eva", "status", "Afterburner", "name"]).Localize,
 			Description = AnyLocalizations.Bind(["Eva", "status", "Afterburner", "description"])
@@ -1803,7 +1820,7 @@ public sealed class ModEntry : SimpleMod
 			Definition = new()
 			{
 				icon = hotshotSprite.Sprite,
-				color = new("670099"),
+				color = new("eec39a"),
 				isGood = true,
 			},
 			Name = AnyLocalizations.Bind(["Eva", "status", "Hotshot", "name"]).Localize,
@@ -1815,8 +1832,8 @@ public sealed class ModEntry : SimpleMod
 			Definition = new()
 			{
 				icon = tempAfterburnerSprite.Sprite,
-				color = new("008c81"),
-				isGood = false,
+				color = new("8b9fb3"),
+				isGood = true,
 			},
 			Name = AnyLocalizations.Bind(["Eva", "status", "TempAfterburner", "name"]).Localize,
 			Description = AnyLocalizations.Bind(["Eva", "status", "TempAfterburner", "description"])
@@ -1824,7 +1841,7 @@ public sealed class ModEntry : SimpleMod
 		});
 		
 		
-		EvaFullBody = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cull/Character/FullBody.png"));
+		EvaFullBody = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Character/FullBody.png"));
 
 		#endregion 
 		
@@ -2158,7 +2175,7 @@ public sealed class ModEntry : SimpleMod
 					{
 						cards =
 						[
-							new ShimmeyCard(),
+							new ShimmyCard(),
 							new RevEnginesCard()
 						]
 					}

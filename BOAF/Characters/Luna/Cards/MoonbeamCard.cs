@@ -29,7 +29,7 @@ internal sealed class MoonbeamCard : Card, IRegisterable
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 3,
+			cost = 2,
 			exhaust = upgrade == Upgrade.B,
 		};
 
