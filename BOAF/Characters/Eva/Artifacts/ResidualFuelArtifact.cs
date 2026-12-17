@@ -9,17 +9,19 @@ internal sealed class ResidualFuelArtifact : Artifact, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		helper.Content.Artifacts.RegisterArtifact("DemonHeart", new()
+		helper.Content.Artifacts.RegisterArtifact("ResidualFuel", new()
 		{
 			ArtifactType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				owner = ModEntry.Instance.CentiDeck.Deck,
+				owner = ModEntry.Instance.EvaDeck.Deck,
 				pools = ModEntry.GetArtifactPools(MethodBase.GetCurrentMethod()!.DeclaringType!)
 			},
-			Sprite = helper.Content.Sprites.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Centi/Artifacts/DemonHeart.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Centi","artifact", "DemonHeart", "name"]).Localize,
-			Description = ModEntry.Instance.AnyLocalizations.Bind(["Centi","artifact", "DemonHeart", "description"]).Localize
+			Sprite = helper.Content.Sprites.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Eva/Artifacts/ResidualFuel.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","artifact", "ResidualFuel", "name"]).Localize,
+			Description = ModEntry.Instance.AnyLocalizations.Bind(["Eva","artifact", "ResidualFuel", "description"]).Localize
 		});
 	}
+
+	
 }

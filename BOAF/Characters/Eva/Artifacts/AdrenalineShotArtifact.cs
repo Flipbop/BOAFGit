@@ -10,19 +10,57 @@ internal sealed class AdrenalineShotArtifact : Artifact, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		helper.Content.Artifacts.RegisterArtifact("SystemReliance", new()
+		helper.Content.Artifacts.RegisterArtifact("AdrenalineShot", new()
 		{
 			ArtifactType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				owner = ModEntry.Instance.CentiDeck.Deck,
+				owner = ModEntry.Instance.EvaDeck.Deck,
 				pools = ModEntry.GetArtifactPools(MethodBase.GetCurrentMethod()!.DeclaringType!)
 			},
-			Sprite = helper.Content.Sprites.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Centi/Artifacts/SystemReliance.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Centi","artifact", "SystemReliance", "name"]).Localize,
-			Description = ModEntry.Instance.AnyLocalizations.Bind(["Centi","artifact", "SystemReliance", "description"]).Localize
+			Sprite = helper.Content.Sprites.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Eva/Artifacts/AdrenalineShot.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","artifact", "AdrenalineShot", "name"]).Localize,
+			Description = ModEntry.Instance.AnyLocalizations.Bind(["Eva","artifact", "AdrenalineShot", "description"]).Localize
 		});
-		
 	}
+
+	public bool used;
+	public bool converted;
 	
+	public override void OnPlayerLoseHull(State state, Combat combat, int amount)
+	{
+		base.OnPlayerLoseHull(state, combat, amount);
+		if (!used)
+		{
+			combat.QueueImmediate(new AStatus() { status = Status.evade, statusAmount = 3, targetPlayer = true });
+			used = true;
+		}
+	}
+
+	public override void OnTurnStart(State state, Combat combat)
+	{
+		base.OnTurnStart(state, combat);
+		if (!combat.isPlayerTurn)
+			return;
+		if (used && !converted)
+		{
+			int evadeCount = state.ship.Get(Status.evade);
+			if (evadeCount > 3)
+				evadeCount = 3;
+			combat.QueueImmediate(new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = evadeCount, targetPlayer = true});
+			combat.QueueImmediate(new AStatus() {status = Status.evade, statusAmount = -3, targetPlayer = true});
+			if (evadeCount == 3)
+			{
+				combat.QueueImmediate(new AHeal(){healAmount = 1, targetPlayer = true});
+			}
+			converted = true;
+		}
+	}
+
+	public override void OnCombatStart(State state, Combat combat)
+	{
+		base.OnCombatStart(state, combat);
+		converted = false;
+		used = false;
+	}
 }

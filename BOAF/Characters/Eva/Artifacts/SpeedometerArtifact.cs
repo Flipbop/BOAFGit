@@ -9,50 +9,75 @@ using Shockah.Kokoro;
 
 namespace Flipbop.BOAF;
 
-internal sealed class SpeedometerArtifact : Artifact, IRegisterable, IKokoroApi.IV2.IStatusLogicApi.IHook, IKokoroApi.IV2.IHookPriority
+internal sealed class SpeedometerArtifact : Artifact, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		helper.Content.Artifacts.RegisterArtifact("ShieldStorage", new()
+		helper.Content.Artifacts.RegisterArtifact("Speedometer", new()
 		{
 			ArtifactType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				owner = ModEntry.Instance.CentiDeck.Deck,
+				owner = ModEntry.Instance.EvaDeck.Deck,
 				pools = ModEntry.GetArtifactPools(MethodBase.GetCurrentMethod()!.DeclaringType!)
 			},
 			Sprite = helper.Content.Sprites
-				.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Centi/Artifacts/ShieldStorage.png"))
+				.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Eva/Artifacts/Speedometer.png"))
 				.Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Centi", "artifact", "ShieldStorage", "name"]).Localize,
-			Description = ModEntry.Instance.AnyLocalizations.Bind(["Centi", "artifact", "ShieldStorage", "description"])
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva", "artifact", "Speedometer", "name"]).Localize,
+			Description = ModEntry.Instance.AnyLocalizations.Bind(["Eva", "artifact", "Speedometer", "description"])
 				.Localize
 		});
 	}
 
-	public double HookPriority
-		=> double.MinValue;
-
-	public int ModifyStatusChange(IKokoroApi.IV2.IStatusLogicApi.IHook.IModifyStatusChangeArgs args)
+	public override void OnReceiveArtifact(State state)
 	{
-		if (!args.Ship.isPlayerShip)
-			return args.NewAmount;
-		if (args.Status != Status.shield)
-			return args.NewAmount;
-
-		var maxShield = args.Ship.GetMaxShield();
-		var overshield = Math.Max(0, args.NewAmount - maxShield);
-		if (overshield <= 0)
-			return args.NewAmount;
-
-		var newAmount = args.NewAmount - overshield;
-		args.Combat.QueueImmediate(new AStatus
+		base.OnReceiveArtifact(state);
+		state.GetCurrentQueue().QueueImmediate( new ACardSelect()
 		{
-			status = Status.bubbleJuice,
-			statusAmount = 1,
-			targetPlayer = true,
-			artifactPulse = Key(),
+			browseAction = new CardSelectAddMomentum(),
+			browseSource = CardBrowse.Source.Deck,
+			filterTemporary = false,
 		});
-		return newAmount;
 	}
 }
+
+
+public class CardSelectAddMomentum : CardAction
+{
+	public override Route? BeginWithRoute(G g, State s, Combat c)
+	{
+		if (selectedCard != null)
+		{
+			ModEntry.Instance.helper.Content.Cards.SetCardTraitOverride(s, selectedCard, ModEntry.Instance.MomentumTrait, true, true);
+			ModEntry.Instance.helper.Content.Cards.SetCardTraitOverride(s, selectedCard, ModEntry.Instance.helper.Content.Cards.ExhaustCardTrait, true, true);
+			selectedCard.SetHasMomentum(true);
+
+			return new CustomShowCards
+			{
+				messageKey = $"{ModEntry.Instance.Package.Manifest.UniqueName}::{nameof(SpeedometerArtifact)}::ShowCards",
+				Message = ModEntry.Instance.Localizations.Localize(["Eva","artifact", "Speedometer", "ui"]),
+				cardIds = [selectedCard.uuid]
+			};
+		}
+		return null;
+	}
+
+	public override string? GetCardSelectText(State s)
+	{
+		return "Select a card to add <c=cardtrait>momentum and exhaust</c> to.";
+	}
+	
+	private sealed class CustomShowCards : ShowCards
+	{
+		public required string Message;
+
+		public override void Render(G g)
+		{
+			DB.currentLocale.strings[messageKey] = Message;
+			base.Render(g);
+		}
+	}
+}
+
+

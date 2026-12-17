@@ -11,19 +11,35 @@ internal sealed class PendulumArtifact : Artifact, IRegisterable
 {
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		helper.Content.Artifacts.RegisterArtifact("CoreCycle", new()
+		helper.Content.Artifacts.RegisterArtifact("Pendulum", new()
 		{
 			ArtifactType = MethodBase.GetCurrentMethod()!.DeclaringType!,
 			Meta = new()
 			{
-				owner = ModEntry.Instance.CentiDeck.Deck,
+				owner = ModEntry.Instance.EvaDeck.Deck,
 				pools = ModEntry.GetArtifactPools(MethodBase.GetCurrentMethod()!.DeclaringType!)
 			},
-			Sprite = helper.Content.Sprites.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Centi/Artifacts/CoreCycle.png")).Sprite,
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Centi","artifact", "CoreCycle", "name"]).Localize,
-			Description = ModEntry.Instance.AnyLocalizations.Bind(["Centi","artifact", "CoreCycle", "description"]).Localize
+			Sprite = helper.Content.Sprites.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Eva/Artifacts/Pendulum.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","artifact", "Pendulum", "name"]).Localize,
+			Description = ModEntry.Instance.AnyLocalizations.Bind(["Eva","artifact", "Pendulum", "description"]).Localize
 		});
 	}
-	
-	
+
+	public override void OnTurnEnd(State state, Combat combat)
+	{
+		base.OnTurnEnd(state, combat);
+		if (!combat.isPlayerTurn)
+			return;
+
+		if (state.ship.Get(ModEntry.Instance.HoverStatus.Status) > 0)
+		{
+			combat.Queue(new AStatus(){status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, targetPlayer = true});
+			combat.Queue(new AStatus(){status = ModEntry.Instance.HoverStatus.Status, statusAmount = -1, targetPlayer = true, mode = AStatusMode.Mult});
+		}
+		if (state.ship.Get(ModEntry.Instance.HoverStatus.Status) < 0)
+		{
+			combat.Queue(new AStatus(){status = ModEntry.Instance.HoverStatus.Status, statusAmount = -1, targetPlayer = true});
+			combat.Queue(new AStatus(){status = ModEntry.Instance.HoverStatus.Status, statusAmount = -1, targetPlayer = true, mode = AStatusMode.Mult});
+		}
+	}
 }

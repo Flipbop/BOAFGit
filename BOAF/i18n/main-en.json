@@ -849,7 +849,8 @@
             },
             "Speedometer": {
                 "name": "SPEEDOMETER",
-                "description": "Choose a card in your deck that can give you a status effect that doesn't have <c=cardtrait>MOMENTUM</c>. Give it <c=cardtrait>MOMENTUM</c> and <c=cardtrait>EXHAUST</c>."
+                "description": "Choose a card in your deck that can give you a status effect that doesn't have <c=cardtrait>MOMENTUM</c>. Give it <c=cardtrait>MOMENTUM</c> and <c=cardtrait>EXHAUST</c>.",
+                "ui": "Added Momentum and Exhaust!"
             },
             "Whirlygig": {
                 "name": "WHIRLYGIG",
