@@ -1,0 +1,26 @@
+﻿using Nanoray.PluginManager;
+using Nickel;
+using System.Collections.Generic;
+using System.Reflection;
+
+namespace Flipbop.BOAF;
+
+internal sealed class WhirlygigArtifact : Artifact, IRegisterable
+{
+	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+	{
+		helper.Content.Artifacts.RegisterArtifact("StoneHeart", new()
+		{
+			ArtifactType = MethodBase.GetCurrentMethod()!.DeclaringType!,
+			Meta = new()
+			{
+				owner = ModEntry.Instance.CentiDeck.Deck,
+				pools = ModEntry.GetArtifactPools(MethodBase.GetCurrentMethod()!.DeclaringType!)
+			},
+			Sprite = helper.Content.Sprites.RegisterSprite(ModEntry.Instance.Package.PackageRoot.GetRelativeFile("assets/Centi/Artifacts/StoneHeart.png")).Sprite,
+			Name = ModEntry.Instance.AnyLocalizations.Bind(["Centi","artifact", "StoneHeart", "name"]).Localize,
+			Description = ModEntry.Instance.AnyLocalizations.Bind(["Centi","artifact", "StoneHeart", "description"]).Localize
+		});
+	}
+	
+}

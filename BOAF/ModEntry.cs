@@ -393,6 +393,12 @@ public sealed class ModEntry : SimpleMod
 		typeof(AquaHeartArtifact),
 		typeof(DebrisNetArtifact),
 		typeof(ShieldStorageArtifact),
+		
+		typeof(PropellerEngineArtifact),
+		typeof(DriversLicenseArtifact),
+		typeof(PendulumArtifact),
+		typeof(ResidualFuelArtifact),
+		typeof(PilotsHelmetArtifact)
 	];
 
 	internal static IReadOnlyList<Type> BossArtifacts { get; } = [
@@ -411,10 +417,15 @@ public sealed class ModEntry : SimpleMod
 		typeof(ShieldSapperArtifact),
 		typeof(SystemRelianceArtifact),
 		
+		typeof(SpeedometerArtifact),
+		typeof(WhirlygigArtifact),
+		typeof(AdrenalineShotArtifact),
+		
 		typeof(ReaperCannonsArtifact),
 		typeof(KineticReboundArtifact),
 		typeof(EndlessPreparationsArtifact),
 		typeof(NaniteBubblesArtifact),
+		
 	];
 
 	internal static IReadOnlyList<Type> DuoArtifacts { get; } = [

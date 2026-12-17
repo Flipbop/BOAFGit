@@ -247,7 +247,7 @@
             },
             "EnhancedSensors": {
                 "name": "ENHANCED SENSORS",
-                "description": "When you <c=action>Detect</c>, double it's effects."
+                "description": "When you <c=action>Detect</c>, double its effects."
             },
             "BeltFeed": {
                 "name": "BELT FEED",
@@ -609,7 +609,7 @@
             },
             "TempShieldDrone": {
                 "name": "TEMP SHIELD DRONE",
-                "description": "Beams <c=status>2 TEMP SHIELD</c> at it's target once per turn."
+                "description": "Beams <c=status>2 TEMP SHIELD</c> at its target once per turn."
             }
         },
         "status": {
@@ -660,7 +660,7 @@
             },
             "SystemReliance": {
                 "name": "SYSTEM RELIANCE",
-                "description": "Choose a card in your deck. Make it <c=keyword>buoyant</c>, <c=keyword>exhaust</c>, <c=keyword>retain</c>, and <c=keyword>reduce it's cost by 1</c>.",
+                "description": "Choose a card in your deck. Make it <c=keyword>buoyant</c>, <c=keyword>exhaust</c>, <c=keyword>retain</c>, and <c=keyword>reduce its cost by 1</c>.",
                 "ui": "Added Buoyant, Exhaust, Retain, and made the card cheaper!"
             },
             "Duo": {
@@ -804,7 +804,7 @@
             },
             "Hotshot": {
                 "name": "Hotshot",
-                "description": "This ship gains <c=keyword>{0}</c> <c=status>AFTERBURNER</c> at the start of it's turn."
+                "description": "This ship gains <c=keyword>{0}</c> <c=status>AFTERBURNER</c> at the start of its turn."
             },
             "TempAfterburner": {
                 "name": "Temp Afterburner",
@@ -827,7 +827,38 @@
         }, 
         
         "artifact": {
-            
+            "PropellerEngine": {
+                "name": "PROPELLER ENGINE",
+                "description": "Start combat with <c=keyword>2</c> <c=status>AFTERBURNER</c> and <c=keyword>1</c> <c=status>TEMP AFTERBURNER</c>."
+            },
+            "Pendulum": {
+                "name": "PENDULUM",
+                "description": "At the end of every turn that you have <c=status>HOVER</c>, increase it's value by <c=keyword>1</c>, then <c=keyword>invert it</c>."
+            },
+            "DriversLicense": {
+                "name": "DRIVER'S LICENSE",
+                "description": "Every time you move 4 spaces, attack for <c=redd>1</c> damage."
+            },
+            "ResidualFuel": {
+                "name": "RESIDUAL FUEL",
+                "description": "The first time you spend <c=status>EVADE</c> each turn, gain <c=keyword>1</c> <c=status>TEMP AFTERBURNER</c>."
+            },
+            "PilotsHelmet": {
+                "name": "PILOT'S HELMET",
+                "description": "When your ship doesn't overlap with the enemy ship for the first time in combat, gain <c=keyword>3</c> <c=status>SHIELD</c>."
+            },
+            "Speedometer": {
+                "name": "SPEEDOMETER",
+                "description": "Choose a card in your deck that can give you a status effect that doesn't have <c=cardtrait>MOMENTUM</c>. Give it <c=cardtrait>MOMENTUM</c> and <c=cardtrait>EXHAUST</c>."
+            },
+            "Whirlygig": {
+                "name": "WHIRLYGIG",
+                "description": "Gain <c=energy>1 extra ENERGY</c> every turn. At the end of your turn, <c=action>move 1 space in a random direction 3 times</c>."
+            },
+            "AdrenalineShot": {
+                "name": "ADRENALINE SHOT",
+                "description": "The first time you take hull damage in a fight gain <c=keyword>3</c> <c=status>EVADE</c>. On the next turn convert up to <c=keyword>3</c> <c=status>EVADE</c> into <c=status>AFTERBURNER</c>. If you convert <c=keyword>3</c> <c=status>EVADE</c> in this way, heal 1 hull."
+            },
             "Duo": {
                 
             }
@@ -924,9 +955,9 @@
             "EvaExe": {
                 "name": "Eva.EXE",
                 "description": {
-                    "None": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Eva</c> cards to your hand.",
-                    "A": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Eva</c> cards to your hand.",
-                    "B": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=8A3388>Eva</c> cards to your hand."
+                    "None": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=ff5349>Eva</c> cards to your hand.",
+                    "A": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=ff5349>Eva</c> cards to your hand.",
+                    "B": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=ff5349>Eva</c> cards to your hand."
                 }
             }
         }
