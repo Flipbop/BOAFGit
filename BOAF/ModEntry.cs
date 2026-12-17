@@ -202,6 +202,9 @@ public sealed class ModEntry : SimpleMod
 	public ISpriteEntry BGLunaVillageFireSprite { get; }
 	public ISpriteEntry BGLunaAcademySprite { get; }
 	public ISpriteEntry BGCentiSpaceSprite { get; }
+	
+	public ISpriteEntry AfterburnerButton { get; }
+	public ISpriteEntry AfterburnerButtonOn { get; }
 
 	public IModHelper helper { get; }
 	
@@ -575,6 +578,9 @@ public sealed class ModEntry : SimpleMod
 		hotshotSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/Hotshot.png"));
 		tempAfterburnerSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Status/TempAfterburner.png"));
 		MomentumIcon = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Eva/Icons/Momentum.png"));
+
+		AfterburnerButton = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/UI/AfterburnerButton.png"));
+		AfterburnerButtonOn = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/UI/AfterburnerButtonOn.png"));
 
 		
 		thanatosWingSprite = helper.Content.Ships.RegisterPart("ThanatosWing", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Thanatos/thanatos_wing.png")).Sprite }).UniqueName;
@@ -1322,7 +1328,7 @@ public sealed class ModEntry : SimpleMod
 			Definition = new()
 			{
 				icon = residualDustSprite.Sprite,
-				color = new("2134a8"),
+				color = new("753399"),
 				isGood = true,
 			},
 			Name = AnyLocalizations.Bind(["Luna", "status", "ResidualDust", "name"]).Localize,
@@ -2220,6 +2226,11 @@ public sealed class ModEntry : SimpleMod
 		_ = new CardDialogueCenti();
 		_ = new StoryDialogueCenti();
 		_ = new MemoryDialogueCenti();
+		
+		_ = new MomentumManager();
+		_ = new HotshotManager();
+		_ = new HoverManager();
+		_ = new AfterburnerManager();
 		
 		_ = new Backgrounds();
 		

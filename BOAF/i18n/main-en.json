@@ -96,40 +96,6 @@
                 "description": "Gain 1 <c=status>SOUL ENERGY</c> when you destroy a midrow object."
             },
             "Duo": {
-                "CleoBooks": {
-                    "name": "SUMMONING STAFF",
-                    "description": "The first time you play a <c=cardtrait>temporary</c> card each turn, gain 1 <c=status>SHARD</c>."
-                },
-                "CleoCat": {
-                    "name": "NEVERMIND",
-                    "description": "During combat, when choosing a card to add to your deck, you may choose <c=card>None of the Above</c> instead."
-                },
-                "CleoDizzy": {
-                    "name": "FORTIFY",
-                    "description": "<c=cardtrait>Strengthen</c> also increases the amount of <c=status>SHIELD</c> cards give. Each combat, choose a card in your deck to <c=cardtrait>Strengthen</c>."
-                },
-                "CleoDrake": {
-                    "name": "ICED COFFEE",
-                    "description": "Whenever you play <c=card>Burn Out</c>, lose 1 <c=status>HEAT</c>."
-                },
-                "CleoIsaac": {
-                    "name": "CARE PACKAGE",
-                    "description": "On the first turn of each combat, add either a <c=card>Supply</c> or a <c=card>Demand</c> to your draw pile."
-                },
-                "CleoMax": {
-                    "name": "TREND CHASER",
-                    "description": "Every 3 turns, <c=cardtrait>discount</c> all copies of the most abundant card in your deck. Ties result in no discount.",
-                    "hasEffect": "Currently affects <c=card>{{CardName}}</c>.",
-                    "hasNoEffect": "Currently has no effect."
-                },
-                "CleoPeri": {
-                    "name": "MILITARY SPENDING",
-                    "description": "<c=cardtrait>Strengthened</c> cards deal 1 more damage."
-                },
-                "CleoRiggs": {
-                    "name": "PLAN B",
-                    "description": "At the end of your turn, gain 1 <c=status>EVADE</c> if a card in your hand is upgraded to B."
-                }
             }
         },
 
@@ -287,40 +253,6 @@
                 "name": "BELT FEED",
                 "description": "<c=energy>+1 ENERGY</c> every turn, <c=downside>but you</c> <c=action>Reconfigure 1</c> </c=downside>at the start of every turn.</c>",
             "Duo": {
-                "CleoBooks": {
-                    "name": "SUMMONING STAFF",
-                    "description": "The first time you play a <c=cardtrait>temporary</c> card each turn, gain 1 <c=status>SHARD</c>."
-                },
-                "CleoCat": {
-                    "name": "NEVERMIND",
-                    "description": "During combat, when choosing a card to add to your deck, you may choose <c=card>None of the Above</c> instead."
-                },
-                "CleoDizzy": {
-                    "name": "FORTIFY",
-                    "description": "<c=cardtrait>Strengthen</c> also increases the amount of <c=status>SHIELD</c> cards give. Each combat, choose a card in your deck to <c=cardtrait>Strengthen</c>."
-                },
-                "CleoDrake": {
-                    "name": "ICED COFFEE",
-                    "description": "Whenever you play <c=card>Burn Out</c>, lose 1 <c=status>HEAT</c>."
-                },
-                "CleoIsaac": {
-                    "name": "CARE PACKAGE",
-                    "description": "On the first turn of each combat, add either a <c=card>Supply</c> or a <c=card>Demand</c> to your draw pile."
-                },
-                "CleoMax": {
-                    "name": "TREND CHASER",
-                    "description": "Every 3 turns, <c=cardtrait>discount</c> all copies of the most abundant card in your deck. Ties result in no discount.",
-                    "hasEffect": "Currently affects <c=card>{{CardName}}</c>.",
-                    "hasNoEffect": "Currently has no effect."
-                },
-                "CleoPeri": {
-                    "name": "MILITARY SPENDING",
-                    "description": "<c=cardtrait>Strengthened</c> cards deal 1 more damage."
-                },
-                "CleoRiggs": {
-                    "name": "PLAN B",
-                    "description": "At the end of your turn, gain 1 <c=status>EVADE</c> if a card in your hand is upgraded to B."
-                }
             }
         }
         },
@@ -508,7 +440,7 @@
             },
             "StellarCharm": {
                 "name": "STELLAR CHARM",
-                "description": "Gain 1 more <c=status>STARDUST</c> from every battle you win."
+                "description": "Gain 1 <c=status>STARDUST</c> from every battle you win."
             },
             "LetterOfAcceptance": {
                 "name": "LETTER OF ACCEPTANCE",
@@ -732,40 +664,7 @@
                 "ui": "Added Buoyant, Exhaust, Retain, and made the card cheaper!"
             },
             "Duo": {
-                "CleoBooks": {
-                    "name": "SUMMONING STAFF",
-                    "description": "The first time you play a <c=cardtrait>temporary</c> card each turn, gain 1 <c=status>SHARD</c>."
-                },
-                "CleoCat": {
-                    "name": "NEVERMIND",
-                    "description": "During combat, when choosing a card to add to your deck, you may choose <c=card>None of the Above</c> instead."
-                },
-                "CleoDizzy": {
-                    "name": "FORTIFY",
-                    "description": "<c=cardtrait>Strengthen</c> also increases the amount of <c=status>SHIELD</c> cards give. Each combat, choose a card in your deck to <c=cardtrait>Strengthen</c>."
-                },
-                "CleoDrake": {
-                    "name": "ICED COFFEE",
-                    "description": "Whenever you play <c=card>Burn Out</c>, lose 1 <c=status>HEAT</c>."
-                },
-                "CleoIsaac": {
-                    "name": "CARE PACKAGE",
-                    "description": "On the first turn of each combat, add either a <c=card>Supply</c> or a <c=card>Demand</c> to your draw pile."
-                },
-                "CleoMax": {
-                    "name": "TREND CHASER",
-                    "description": "Every 3 turns, <c=cardtrait>discount</c> all copies of the most abundant card in your deck. Ties result in no discount.",
-                    "hasEffect": "Currently affects <c=card>{{CardName}}</c>.",
-                    "hasNoEffect": "Currently has no effect."
-                },
-                "CleoPeri": {
-                    "name": "MILITARY SPENDING",
-                    "description": "<c=cardtrait>Strengthened</c> cards deal 1 more damage."
-                },
-                "CleoRiggs": {
-                    "name": "PLAN B",
-                    "description": "At the end of your turn, gain 1 <c=status>EVADE</c> if a card in your hand is upgraded to B."
-                }
+                
             }
         },
 
@@ -930,40 +829,7 @@
         "artifact": {
             
             "Duo": {
-                "CleoBooks": {
-                    "name": "SUMMONING STAFF",
-                    "description": "The first time you play a <c=cardtrait>temporary</c> card each turn, gain 1 <c=status>SHARD</c>."
-                },
-                "CleoCat": {
-                    "name": "NEVERMIND",
-                    "description": "During combat, when choosing a card to add to your deck, you may choose <c=card>None of the Above</c> instead."
-                },
-                "CleoDizzy": {
-                    "name": "FORTIFY",
-                    "description": "<c=cardtrait>Strengthen</c> also increases the amount of <c=status>SHIELD</c> cards give. Each combat, choose a card in your deck to <c=cardtrait>Strengthen</c>."
-                },
-                "CleoDrake": {
-                    "name": "ICED COFFEE",
-                    "description": "Whenever you play <c=card>Burn Out</c>, lose 1 <c=status>HEAT</c>."
-                },
-                "CleoIsaac": {
-                    "name": "CARE PACKAGE",
-                    "description": "On the first turn of each combat, add either a <c=card>Supply</c> or a <c=card>Demand</c> to your draw pile."
-                },
-                "CleoMax": {
-                    "name": "TREND CHASER",
-                    "description": "Every 3 turns, <c=cardtrait>discount</c> all copies of the most abundant card in your deck. Ties result in no discount.",
-                    "hasEffect": "Currently affects <c=card>{{CardName}}</c>.",
-                    "hasNoEffect": "Currently has no effect."
-                },
-                "CleoPeri": {
-                    "name": "MILITARY SPENDING",
-                    "description": "<c=cardtrait>Strengthened</c> cards deal 1 more damage."
-                },
-                "CleoRiggs": {
-                    "name": "PLAN B",
-                    "description": "At the end of your turn, gain 1 <c=status>EVADE</c> if a card in your hand is upgraded to B."
-                }
+                
             }
         },
 
@@ -1091,7 +957,7 @@
         },
         "Hermes": {
             "name": "Hermes",
-            "description": "A decommissioned tourist vessel. It's erratic and loose controls brought it's downfall."
+            "description": "A wide ship meant to train young pilots. Its swingy controls are a byproduct of its manufacturing."
         },
         "Neptune": {
             "name": "Neptune",

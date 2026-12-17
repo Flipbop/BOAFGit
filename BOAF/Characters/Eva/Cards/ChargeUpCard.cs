@@ -26,7 +26,7 @@ internal sealed class ChargeUpCard : Card, IRegisterable, IHasCustomCardTraits
 
 	public IReadOnlySet<ICardTraitEntry> GetInnateTraits(State state)
 	{
-		this.SetIsCoreDependent(true);
+		this.SetHasMomentum(true);
 		HashSet<ICardTraitEntry> cardTraitEntries = new HashSet<ICardTraitEntry>()
 		{
 			ModEntry.Instance.MomentumTrait
