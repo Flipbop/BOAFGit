@@ -1742,7 +1742,7 @@ public sealed class ModEntry : SimpleMod
 					new JoystickDriftCard(),
 					new ClickHeelsCard(),
 					new DashCard(),
-					new IncreaseThrustersCard(),
+					new DelayedGratificationCard(),
 					new CannonColorless(),
 					new BasicShieldColorless()
 					],

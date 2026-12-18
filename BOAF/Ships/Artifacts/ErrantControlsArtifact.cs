@@ -3,6 +3,7 @@ using Nickel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using HarmonyLib;
 
 namespace Flipbop.BOAF;
 
@@ -22,23 +23,40 @@ internal sealed class ErrantControlsArtifact : Artifact, IRegisterable
 			Name = ModEntry.Instance.AnyLocalizations.Bind(["ship","artifact", "ErrantControls", "name"]).Localize,
 			Description = ModEntry.Instance.AnyLocalizations.Bind(["ship","artifact", "ErrantControls", "description"]).Localize
 		});
+		
+		ModEntry.Instance.Harmony.Patch(
+			original: AccessTools.DeclaredMethod(typeof(AStatus), nameof(AStatus.Begin)),
+			postfix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(AStatus_Evade_Check_Postfix))
+		);
 	}
-
-	public bool used = false;
-
-	public override void AfterPlayerStatusAction(State state, Combat combat, Status status, AStatusMode mode, int statusAmount)
+	
+	public static void AStatus_Evade_Check_Postfix(State s, Combat c, AStatus __instance)
 	{
-		base.AfterPlayerStatusAction(state, combat, status, mode, statusAmount);
-		if ((status == Status.evade || status == ModEntry.Instance.AfterburnerStatus.Status) && !used)
+		if ((__instance.status == Status.evade || __instance.status == ModEntry.Instance.AfterburnerStatus.Status) && ModEntry.Instance.helper.ModData.GetModDataOrDefault<bool>(s, "usedErrantControls", false))
 		{
-			combat.QueueImmediate(new AStatus(){status = Status.hermes, statusAmount = 1, targetPlayer = true});
-			used = true;
+			if (s.EnumerateAllArtifacts().Any((a) => a is ErrantControlsArtifact))
+			{
+				c.QueueImmediate(new AStatus(){status = Status.hermes, statusAmount = 1, targetPlayer = true});
+				ModEntry.Instance.helper.ModData.SetModData<bool>(s, "usedErrantControls", true);
+			}
 		}
 	}
 
 	public override void OnTurnEnd(State state, Combat combat)
 	{
 		base.OnTurnEnd(state, combat);
-		used = false;
+		ModEntry.Instance.helper.ModData.SetModData<bool>(state, "usedErrantControls", false);
+	}
+
+	public override void OnReceiveArtifact(State state)
+	{
+		base.OnReceiveArtifact(state);
+		ModEntry.Instance.helper.ModData.SetModData<bool>(state, "usedErrantControls", false);
+	}
+
+	public override void OnCombatStart(State state, Combat combat)
+	{
+		base.OnCombatStart(state, combat);
+		ModEntry.Instance.helper.ModData.SetModData<bool>(state, "usedErrantControls", false);
 	}
 }
