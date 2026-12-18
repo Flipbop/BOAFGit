@@ -432,7 +432,7 @@ public sealed class ModEntry : SimpleMod
 		typeof(KineticReboundArtifact),
 		typeof(EndlessPreparationsArtifact),
 		typeof(NaniteBubblesArtifact),
-		
+		typeof(HyperdriveFuelArtifact)
 	];
 
 	internal static IReadOnlyList<Type> DuoArtifacts { get; } = [
@@ -454,6 +454,7 @@ public sealed class ModEntry : SimpleMod
 		typeof(VulcanPlatingArtifact),
 		typeof(BattleTacticsArtifact),
 		typeof(BubbleGeneratorArtifact),
+		typeof(ErrantControlsArtifact)
 	];
 
 	internal static IReadOnlyList<Type> MidrowObjects { get; } = [
@@ -2193,11 +2194,13 @@ public sealed class ModEntry : SimpleMod
                 artifacts =
                 {
                     new ShieldPrep(),
+                    new ErrantControlsArtifact()
                 }
             },
             ExclusiveArtifactTypes = new HashSet<Type>()
             {
-                
+                typeof(ErrantControlsArtifact),
+                typeof(HyperdriveFuelArtifact)
             },
             UnderChassisSprite = hermesChassisSprite.Sprite,
             Name = AnyLocalizations.Bind(["ship", "Hermes", "name"]).Localize,

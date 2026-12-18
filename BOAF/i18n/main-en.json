@@ -1029,6 +1029,14 @@
             "NaniteBubbles": {
                 "name": "NANITE BUBBLES",
                 "description": "When a bubble on a <c=midrow>midrow object</c> is popped by an attack, launch a <c=keyword>duplicate</c> of that object."
+            },
+            "ErrantControls": {
+                "name": "ERRANT CONTROLS",
+                "description": "When you gain any <c=status>EVADE</c> or <c=status>AFTERBURNER</c> for the first time each turn, you also gain <c=keyword>1</c> <c=status>HERMES BOOTS</c>."
+            },
+            "HyperdriveFuel": {
+                "name": "HYPERDRIVE FUEL",
+                "description": "Gain <c=keyword>3</c> <c=status>TEMP AFTERBURNER</c> at the start of each turn."
             }
         },
         "card":{
