@@ -195,6 +195,13 @@ public sealed class ModEntry : SimpleMod
 	internal string neptuneCommsSprite { get; }
 	internal ISpriteEntry neptuneChassisSprite { get; }
 	
+	internal IShipEntry HermesShip { get; }
+	internal string hermesCannonSprite { get; }
+	internal string hermesCockpitSprite { get; }
+	internal string hermesBaySprite { get; }
+	internal string hermesWingSprite { get; }
+	internal string hermesScaffoldSprite { get; }
+	internal ISpriteEntry hermesChassisSprite { get; }
 	#endregion
 	public ISpriteEntry BGJayWorkshopSprite { get; }
 	public ISpriteEntry BGJayWorkshopExplodedSprite { get; }
@@ -620,6 +627,12 @@ public sealed class ModEntry : SimpleMod
 		neptuneBaySprite = helper.Content.Ships.RegisterPart("NeptuneBay", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Neptune/neptune_missile.png")).Sprite, 
 			DisabledSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Neptune/neptune_missile_inactive.png")).Sprite}).UniqueName;
 		neptuneChassisSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Neptune/neptune_chassis.png"));
+		hermesWingSprite = helper.Content.Ships.RegisterPart("HermesWing", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Hermes/hermes_wing.png")).Sprite }).UniqueName;
+		hermesCannonSprite = helper.Content.Ships.RegisterPart("HermesCannon", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Hermes/hermes_cannon.png")).Sprite }).UniqueName;
+		hermesCockpitSprite = helper.Content.Ships.RegisterPart("HermesCockpit", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Hermes/hermes_cockpit.png")).Sprite }).UniqueName;
+		hermesBaySprite = helper.Content.Ships.RegisterPart("HermesBay", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/hermes/hermes_missile.png")).Sprite}).UniqueName;
+		hermesScaffoldSprite = helper.Content.Ships.RegisterPart("HermesScaffold", new() { Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/hermes/hermes_scaffold.png")).Sprite}).UniqueName;
+		hermesChassisSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/hermes/hermes_chassis.png"));
 		
 		BGJayWorkshopSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Backgrounds/BGJayWorkshop.png"));
 		BGJayWorkshopExplodedSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Backgrounds/BGJayWorkshopExploded.png"));
@@ -2119,6 +2132,76 @@ public sealed class ModEntry : SimpleMod
             UnderChassisSprite = neptuneChassisSprite.Sprite,
             Name = AnyLocalizations.Bind(["ship", "Neptune", "name"]).Localize,
             Description = AnyLocalizations.Bind(["ship", "Neptune", "description"]).Localize
+        });
+		HermesShip = helper.Content.Ships.RegisterShip("Hermes", new ShipConfiguration()
+        {
+            Ship = new StarterShip()
+            {
+                ship = new Ship()
+                {
+                    hull = 10,
+                    hullMax = 10,
+                    shieldMaxBase = 5,
+                    parts =
+                    {
+                        new Part
+                        {
+                            type = PType.wing,
+                            skin = hermesWingSprite,
+                        },
+                        new Part
+                        {
+                            type = PType.empty,
+                            skin = hermesScaffoldSprite,
+                        },
+                        new Part
+                        {
+                            type = PType.cannon,
+                            skin = hermesCannonSprite,
+                        },
+                        new Part
+                        {
+                            type = PType.cockpit,
+                            skin = hermesCockpitSprite,
+                        },
+                        new Part
+                        {
+                            type = PType.missiles,
+                            skin = hermesBaySprite
+                        },
+                        new Part
+                        {
+	                        type = PType.empty,
+	                        skin = hermesScaffoldSprite,
+	                        flip = true
+                        },
+                        new Part
+                        {
+	                        type = PType.wing,
+	                        skin = hermesWingSprite,
+	                        flip = true
+                        },
+                    }
+                },
+                cards =
+                {
+                    new BasicShieldColorless(),
+                    new DodgeColorless(),
+                    new CannonColorless(),
+                    new CannonColorless()
+                },
+                artifacts =
+                {
+                    new ShieldPrep(),
+                }
+            },
+            ExclusiveArtifactTypes = new HashSet<Type>()
+            {
+                
+            },
+            UnderChassisSprite = hermesChassisSprite.Sprite,
+            Name = AnyLocalizations.Bind(["ship", "Hermes", "name"]).Localize,
+            Description = AnyLocalizations.Bind(["ship", "Hermes", "description"]).Localize
         });
 		#endregion
 		

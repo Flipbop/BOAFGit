@@ -814,7 +814,7 @@
         "cardtrait": {
             "Momentum": {
                 "name": "MOMENTUM",
-                "description": "All status effects this card gives are increased by <c=keyword>1</c> for every movement you made this turn."
+                "description": "All status effects and shields this card gives are increased by <c=keyword>1</c> for every movement you made this turn."
             }
         },
         "action": {

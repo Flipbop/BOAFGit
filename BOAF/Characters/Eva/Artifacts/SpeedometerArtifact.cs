@@ -59,14 +59,32 @@ internal sealed class SpeedometerArtifact : Artifact, IRegisterable
 		route.FilterEffects = __instance.FilterEffects;
 	}
 
-	private static void CardBrowse_GetCardList_Postfix(CardBrowse __instance, ref List<Card> __result)
+	private static void CardBrowse_GetCardList_Postfix(G g, CardBrowse __instance, ref List<Card> __result)
 	{
 		if (__instance.FilterEffects is not true)
 			return;
-
+		
 		for (var i = __result.Count - 1; i >= 0; i--)
 			if (__result[i].GetHasMomentum())
 				__result.RemoveAt(i);
+		for (var i = __result.Count - 1; i >= 0; i--)
+		{
+			bool hasStatus = false;
+			for (var b = __result[i].GetActions(g.state, (Combat)g.state.route).Count - 1; b >= 0; b--)
+			{
+				IEnumerable<CardAction> list = ModEntry.Instance.KokoroApi.WrappedActions.GetWrappedCardActionsRecursively(__result[i].GetActions(g.state, (Combat)g.state.route)[b]);
+				foreach (CardAction action in list)
+				{
+					if (action is AStatus) 
+						hasStatus = true;
+				}
+			}
+
+			if (!hasStatus)
+			{
+				__result.RemoveAt(i);
+			}
+		}
 	}
 }
 
