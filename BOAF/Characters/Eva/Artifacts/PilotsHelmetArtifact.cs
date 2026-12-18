@@ -2,6 +2,7 @@
 using Nickel;
 using System.Collections.Generic;
 using System.Reflection;
+using HarmonyLib;
 
 namespace Flipbop.BOAF;
 
@@ -21,6 +22,28 @@ internal sealed class PilotsHelmetArtifact : Artifact, IRegisterable
 			Name = ModEntry.Instance.AnyLocalizations.Bind(["Eva","artifact", "PilotsHelmet", "name"]).Localize,
 			Description = ModEntry.Instance.AnyLocalizations.Bind(["Eva","artifact", "PilotsHelmet", "description"]).Localize
 		});
+		
+		ModEntry.Instance.Harmony.Patch(
+			original: AccessTools.DeclaredMethod(typeof(AMove), nameof(AMove.Begin)),
+			prefix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(Check_Position_Postfix))
+		);
 	}
+
 	
+	public static void Check_Position_Postfix(State s, Combat c)
+	{
+		if (ModEntry.Instance.helper.ModData.GetModDataOrDefault<bool>(s, "usedHelmet"))
+			return;
+		if (s.ship.x <= (c.otherShip.x + c.otherShip.parts.Count - 1) || (s.ship.parts.Count - 1) >= c.otherShip.x)
+			return;
+		c.QueueImmediate(new AStatus() {status = Status.shield, statusAmount = 3, targetPlayer = true});
+		ModEntry.Instance.helper.ModData.SetModData<bool>(s, "usedHelmet", true);
+	}
+
+	public override void OnCombatStart(State state, Combat combat)
+	{
+		base.OnCombatStart(state, combat);
+		ModEntry.Instance.helper.ModData.SetModData<bool>(state, "usedHelmet", false);
+
+	}
 }

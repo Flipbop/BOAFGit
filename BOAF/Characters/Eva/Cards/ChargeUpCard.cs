@@ -38,7 +38,7 @@ internal sealed class ChargeUpCard : Card, IRegisterable, IHasCustomCardTraits
 		=> new()
 		{
 			artTint = "FFFFFF",
-			cost = 1,
+			cost = 2,
 			infinite = true
 		};
 

@@ -42,17 +42,20 @@ internal sealed class AdrenalineShotArtifact : Artifact, IRegisterable
 		base.OnTurnStart(state, combat);
 		if (!combat.isPlayerTurn)
 			return;
-		if (used && !converted)
+		if (converted)
 		{
 			int evadeCount = state.ship.Get(Status.evade);
 			if (evadeCount > 3)
 				evadeCount = 3;
-			combat.QueueImmediate(new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = evadeCount, targetPlayer = true});
-			combat.QueueImmediate(new AStatus() {status = Status.evade, statusAmount = -3, targetPlayer = true});
 			if (evadeCount == 3)
 			{
 				combat.QueueImmediate(new AHeal(){healAmount = 1, targetPlayer = true});
 			}
+			combat.QueueImmediate(new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = evadeCount, targetPlayer = true});
+			combat.QueueImmediate(new AStatus() {status = Status.evade, statusAmount = -3, targetPlayer = true});
+			
+		} else if (used)
+		{
 			converted = true;
 		}
 	}

@@ -44,8 +44,8 @@ internal sealed class DriversLicenseArtifact : Artifact, IRegisterable
 			return;
 		if (__instance.targetPlayer)
 		{
-			ModEntry.Instance.helper.ModData.SetModData<int>(s, "movementsMadeLicense", ModEntry.Instance.helper.ModData.GetModDataOrDefault<int>(c, "movementsMadeLicense") +1);
-			if (ModEntry.Instance.helper.ModData.GetModDataOrDefault<int>(c, "movementsMadeLicense") >= 4)
+			ModEntry.Instance.helper.ModData.SetModData<int>(s, "movementsMadeLicense", ModEntry.Instance.helper.ModData.GetModDataOrDefault<int>(s, "movementsMadeLicense") +1);
+			if (ModEntry.Instance.helper.ModData.GetModDataOrDefault<int>(s, "movementsMadeLicense") >= 4)
 			{
 				c.QueueImmediate(new AAttack() {damage = Card.GetActualDamage(s, 1)});
 				ModEntry.Instance.helper.ModData.SetModData<int>(s, "movementsMadeLicense", 0);

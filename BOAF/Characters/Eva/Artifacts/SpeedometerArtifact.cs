@@ -28,6 +28,15 @@ internal sealed class SpeedometerArtifact : Artifact, IRegisterable
 			Description = ModEntry.Instance.AnyLocalizations.Bind(["Eva", "artifact", "Speedometer", "description"])
 				.Localize
 		});
+		
+		ModEntry.Instance.Harmony.Patch(
+			original: AccessTools.DeclaredMethod(typeof(ACardSelect), nameof(ACardSelect.BeginWithRoute)),
+			postfix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(ACardSelect_BeginWithRoute_Postfix))
+		);
+		ModEntry.Instance.Harmony.Patch(
+			original: AccessTools.DeclaredMethod(typeof(CardBrowse), nameof(CardBrowse.GetCardList)),
+			postfix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(CardBrowse_GetCardList_Postfix))
+		);
 	}
 
 	public override void OnReceiveArtifact(State state)
@@ -38,10 +47,49 @@ internal sealed class SpeedometerArtifact : Artifact, IRegisterable
 			browseAction = new CardSelectAddMomentum(),
 			browseSource = CardBrowse.Source.Deck,
 			filterTemporary = false,
+			FilterEffects = true,
+			allowCancel = false
 		});
+	}
+	
+	private static void ACardSelect_BeginWithRoute_Postfix(ACardSelect __instance, ref Route? __result)
+	{
+		if (__result is not CardBrowse route)
+			return;
+		route.FilterEffects = __instance.FilterEffects;
+	}
+
+	private static void CardBrowse_GetCardList_Postfix(CardBrowse __instance, ref List<Card> __result)
+	{
+		if (__instance.FilterEffects is not true)
+			return;
+
+		for (var i = __result.Count - 1; i >= 0; i--)
+			if (__result[i].GetHasMomentum())
+				__result.RemoveAt(i);
 	}
 }
 
+file static class SpeedometerExt
+{
+	extension(ACardSelect action)
+	{
+		public bool? FilterEffects
+		{
+			get => ModEntry.Instance.Helper.ModData.GetOptionalModData<bool>(action, "FilterEffects");
+			set => ModEntry.Instance.Helper.ModData.SetOptionalModData(action, "FilterEffects", value);
+		}
+	}
+	
+	extension(CardBrowse route)
+	{
+		public bool? FilterEffects
+		{
+			get => ModEntry.Instance.Helper.ModData.GetOptionalModData<bool>(route, "FilterEffects");
+			set => ModEntry.Instance.Helper.ModData.SetOptionalModData(route, "FilterEffects", value);
+		}
+	}
+}
 
 public class CardSelectAddMomentum : CardAction
 {
@@ -79,5 +127,3 @@ public class CardSelectAddMomentum : CardAction
 		}
 	}
 }
-
-

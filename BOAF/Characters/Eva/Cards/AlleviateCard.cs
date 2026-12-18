@@ -32,6 +32,7 @@ internal sealed class AlleviateCard : Card, IRegisterable
 		{
 			artTint = "FFFFFF",
 			cost = 0,
+			exhaust = upgrade == Upgrade.B
 		};
 
 	public override List<CardAction> GetActions(State s, Combat c)
@@ -39,15 +40,15 @@ internal sealed class AlleviateCard : Card, IRegisterable
 		{
 			Upgrade.A => [
 				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, mode = AStatusMode.Set, targetPlayer = true},
-				new AMove() {isRandom = true, dir = 2, targetPlayer = true}
+				new AAttack() {damage = GetDmg(s, 2)},
 			],
 			Upgrade.B => [
 				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, mode = AStatusMode.Set, targetPlayer = true},
-				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true}
+				new AAttack() {damage = GetDmg(s, 3)},
 			],
 			_ => [
 				new AStatus() {status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, mode = AStatusMode.Set, targetPlayer = true},
-				new AMove() {isRandom = true, dir = 1, targetPlayer = true}
+				new AAttack() {damage = GetDmg(s, 1)},
 			]
 		};
 }

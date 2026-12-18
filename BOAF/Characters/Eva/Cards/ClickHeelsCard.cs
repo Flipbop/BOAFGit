@@ -40,11 +40,11 @@ internal sealed class ClickHeelsCard : Card, IRegisterable
 				new AStatus() {status = Status.hermes, statusAmount = 3, targetPlayer = true},
 			],
 			Upgrade.A => [
-				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 2, targetPlayer = true},
+				new AAttack() {damage = GetDmg(s, 2)},
 				new AStatus() {status = Status.hermes, statusAmount = 1, targetPlayer = true},
 			],
 			_ => [
-				new AStatus() {status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
+				new AAttack() {damage = GetDmg(s, 1)},
 				new AStatus() {status = Status.hermes, statusAmount = 1, targetPlayer = true},
 			]
 		};

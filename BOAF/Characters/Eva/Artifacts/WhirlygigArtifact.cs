@@ -32,11 +32,11 @@ internal sealed class WhirlygigArtifact : Artifact, IRegisterable
 	public override void OnTurnEnd(State state, Combat combat)
 	{
 		base.OnTurnEnd(state, combat);
-		if (!combat.isPlayerTurn)
+		if (combat.isPlayerTurn)
 			return;
-		combat.QueueImmediate(new AMove(){dir = 1, isRandom = true, targetPlayer = true, artifactPulse = "Whirlygig"});
-		combat.QueueImmediate(new AMove(){dir = 1, isRandom = true, targetPlayer = true, artifactPulse = "Whirlygig"});
-		combat.QueueImmediate(new AMove(){dir = 1, isRandom = true, targetPlayer = true, artifactPulse = "Whirlygig"});
+		combat.Queue(new AMove(){dir = 1, isRandom = true, targetPlayer = true});
+		combat.Queue(new AMove(){dir = 1, isRandom = true, targetPlayer = true});
+		combat.Queue(new AMove(){dir = 1, isRandom = true, targetPlayer = true});
 
 	}
 }

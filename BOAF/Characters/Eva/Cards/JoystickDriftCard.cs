@@ -36,15 +36,18 @@ internal sealed class JoystickDriftCard : Card, IRegisterable
 		{
 			Upgrade.A => [
 				new AMove() {dir = 1, targetPlayer = true},
-				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 3, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 2, targetPlayer = true},
+				new AAttack() {damage = GetDmg(s, 1)},
 			],
 			Upgrade.B => [
 				new AMove() {dir = 2, targetPlayer = true},
 				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
+				new AAttack() {damage = GetDmg(s, 1)},
 			],
 			_ => [
 				new AMove() {dir = 1, targetPlayer = true},
-				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 2, targetPlayer = true},
+				new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 1, targetPlayer = true},
+				new AAttack() {damage = GetDmg(s, 1)},
 
 			]
 		};

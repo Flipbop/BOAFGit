@@ -28,15 +28,14 @@ internal sealed class PendulumArtifact : Artifact, IRegisterable
 	public override void OnTurnEnd(State state, Combat combat)
 	{
 		base.OnTurnEnd(state, combat);
-		if (!combat.isPlayerTurn)
+		if (combat.isPlayerTurn)
 			return;
 
 		if (state.ship.Get(ModEntry.Instance.HoverStatus.Status) > 0)
 		{
 			combat.Queue(new AStatus(){status = ModEntry.Instance.HoverStatus.Status, statusAmount = 1, targetPlayer = true});
 			combat.Queue(new AStatus(){status = ModEntry.Instance.HoverStatus.Status, statusAmount = -1, targetPlayer = true, mode = AStatusMode.Mult});
-		}
-		if (state.ship.Get(ModEntry.Instance.HoverStatus.Status) < 0)
+		} else if (state.ship.Get(ModEntry.Instance.HoverStatus.Status) < 0)
 		{
 			combat.Queue(new AStatus(){status = ModEntry.Instance.HoverStatus.Status, statusAmount = -1, targetPlayer = true});
 			combat.Queue(new AStatus(){status = ModEntry.Instance.HoverStatus.Status, statusAmount = -1, targetPlayer = true, mode = AStatusMode.Mult});
