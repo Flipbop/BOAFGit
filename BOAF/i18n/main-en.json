@@ -1036,7 +1036,7 @@
             },
             "HyperdriveFuel": {
                 "name": "HYPERDRIVE FUEL",
-                "description": "Gain <c=keyword>3</c> <c=status>TEMP AFTERBURNER</c> at the start of each turn."
+                "description": "Gain <c=keyword>3</c> <c=status>AFTERBURNER</c> at the start of every third turn."
             }
         },
         "card":{

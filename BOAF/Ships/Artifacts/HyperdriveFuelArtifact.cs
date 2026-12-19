@@ -25,12 +25,23 @@ internal sealed class HyperdriveFuelArtifact : Artifact, IRegisterable
 		});
 	}
 
+	public int turn = 0;
+
 	public override void OnTurnStart(State state, Combat combat)
 	{
 		base.OnTurnStart(state, combat);
 		if (!combat.isPlayerTurn)
 			return;
-		
-		combat.Queue(new AStatus() {status = ModEntry.Instance.TempAfterburnerStatus.Status, statusAmount = 3, targetPlayer = true});
+		turn++;
+		if (turn >= 3)
+		{
+			combat.Queue(new AStatus() { status = ModEntry.Instance.AfterburnerStatus.Status, statusAmount = 3, targetPlayer = true, artifactPulse = Key()});
+			turn = 0;
+		}
+	}
+
+	public override int? GetDisplayNumber(State s)
+	{
+		return turn;
 	}
 }

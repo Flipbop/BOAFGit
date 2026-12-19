@@ -29,15 +29,20 @@ internal sealed class ErrantControlsArtifact : Artifact, IRegisterable
 			postfix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(AStatus_Evade_Check_Postfix))
 		);
 	}
+
+	public bool used = false;
 	
 	public static void AStatus_Evade_Check_Postfix(State s, Combat c, AStatus __instance)
 	{
-		if ((__instance.status == Status.evade || __instance.status == ModEntry.Instance.AfterburnerStatus.Status) && ModEntry.Instance.helper.ModData.GetModDataOrDefault<bool>(s, "usedErrantControls", false))
+		if ((__instance.status == Status.evade || __instance.status == ModEntry.Instance.AfterburnerStatus.Status))
 		{
-			if (s.EnumerateAllArtifacts().Any((a) => a is ErrantControlsArtifact))
+			if (s.EnumerateAllArtifacts().OfType<ErrantControlsArtifact>().FirstOrDefault() is { } a)
 			{
-				c.QueueImmediate(new AStatus(){status = Status.hermes, statusAmount = 1, targetPlayer = true});
-				ModEntry.Instance.helper.ModData.SetModData<bool>(s, "usedErrantControls", true);
+				if (!a.used)
+				{
+					c.QueueImmediate(new AStatus() { status = Status.hermes, statusAmount = 1, targetPlayer = true, artifactPulse = a.Key() });
+					a.used = true;
+				}
 			}
 		}
 	}
@@ -45,18 +50,12 @@ internal sealed class ErrantControlsArtifact : Artifact, IRegisterable
 	public override void OnTurnEnd(State state, Combat combat)
 	{
 		base.OnTurnEnd(state, combat);
-		ModEntry.Instance.helper.ModData.SetModData<bool>(state, "usedErrantControls", false);
-	}
-
-	public override void OnReceiveArtifact(State state)
-	{
-		base.OnReceiveArtifact(state);
-		ModEntry.Instance.helper.ModData.SetModData<bool>(state, "usedErrantControls", false);
+		used = false;
 	}
 
 	public override void OnCombatStart(State state, Combat combat)
 	{
 		base.OnCombatStart(state, combat);
-		ModEntry.Instance.helper.ModData.SetModData<bool>(state, "usedErrantControls", false);
+		used = false;
 	}
 }
